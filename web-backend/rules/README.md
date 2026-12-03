@@ -239,7 +239,7 @@ AI 行为回归：
 | `shared/00-must-follow.md` | 硬规则 |
 | `shared/01-project-structure.md` | 包结构与依赖 |
 | `shared/02-naming.md` | 命名 |
-| `shared/03-code-style.md` | Java 风格与注释 |
+| `shared/03-code-style.md` | Java 风格与注释、复杂代码与表达式拆分、存量命名与调用链 |
 | `shared/04-rest-api-design.md` | REST 设计 |
 | `shared/05-openapi-contract.md` | OpenAPI SSOT |
 | `shared/06-security-authz.md` | 安全与权限 |

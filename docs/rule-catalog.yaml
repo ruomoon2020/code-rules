@@ -59,13 +59,15 @@ rules:
   path: web-front/rules/shared/03-code-style.md
   owner_role: Frontend owner
   wording_stats:
-    normative_markers: 17
+    normative_markers: 20
     advisory_markers: 1
   routing:
   - web-front/rules/codex/AGENTS.md
+  - web-front/rules/cursor/00-project-overview.mdc
   - web-front/rules/cursor/02-vue3-typescript.mdc
   eval_cases:
   - E06
+  - E10
   verification:
   - web-front/rules/scripts/validate-rules-package.py
 - id: CR-FE-004
@@ -534,11 +536,14 @@ rules:
   path: web-backend/rules/shared/03-code-style.md
   owner_role: Backend owner
   wording_stats:
-    normative_markers: 7
+    normative_markers: 10
     advisory_markers: 0
   routing:
+  - web-backend/rules/codex/AGENTS.md
+  - web-backend/rules/cursor/00-project-overview.mdc
   - web-backend/rules/cursor/02-java-style.mdc
   eval_cases:
+  - B10
   - B20
   verification:
   - web-backend/rules/scripts/validate-rules-package.py
@@ -1315,10 +1320,11 @@ rules:
   path: miniapp/rules/shared/03-vue3-typescript-uniapp.md
   owner_role: Miniapp owner
   wording_stats:
-    normative_markers: 11
+    normative_markers: 14
     advisory_markers: 0
   routing:
   - miniapp/rules/codex/AGENTS.md
+  - miniapp/rules/cursor/00-project-overview.mdc
   - miniapp/rules/cursor/02-vue3-uniapp.mdc
   - miniapp/rules/cursor/24-design-system.mdc
   eval_cases:

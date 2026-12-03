@@ -240,7 +240,7 @@ CI 硬门禁建议至少包含：`lint`、`type-check`、`build`、schema check�
 | `shared/00-must-follow.md` | 硬规则 | 始终 |
 | `shared/01-project-structure.md` | 目录与依赖 | 新模块、架构调整 |
 | `shared/02-naming.md` | 命名、路径、变量、样式、环境变量 | 新文件、重命名 |
-| `shared/03-code-style.md` | TS / Vue / import | 写代码 |
+| `shared/03-code-style.md` | TS / Vue / import、复杂代码与表达式拆分、存量命名与调用链 | 写代码 |
 | `shared/04-ui-patterns.md` | 页面骨架与 UI | 做页面 |
 | `shared/05-api-contract.md` | API 与契约 | 接口、表单、表格字段 |
 | `shared/06-state-route-permission.md` | 路由 / Store / 权限 | 路由、登录、权限 |

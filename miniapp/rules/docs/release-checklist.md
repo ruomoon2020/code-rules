@@ -4,6 +4,7 @@
 
 ## 发布前
 
+- [ ] 复杂代码按职责拆分，复杂表达式可逐步阅读，原有求值顺序和行为保持一致；存量改动已对照同类实现核对文件、类、方法和变量命名及实际调用链。
 - [ ] lockfile 已提交，生产构建使用固定 Node.js / pnpm 与 frozen install
 - [ ] lint、type-check、test、`build:mp-weixin`、`api:check`、`size:check` 已运行；未配置项已说明
 - [ ] 测试失败可凭报告和 run/test id 定位；flaky 有期限，禁止重试洗绿

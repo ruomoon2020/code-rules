@@ -9,6 +9,8 @@
 1. `rules/codex/01-before-editing.md`
 2. `rules/shared/00-must-follow.md`
 
+新增或修改代码前，读取 `rules/shared/03-vue3-typescript-uniapp.md` 的“代码可读性与存量项目一致性”。
+
 ## 改代码前先说明
 
 改代码前，先用 3-8 行说明本轮规则路由；纯问答、只审查不修改时可不声明。

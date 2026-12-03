@@ -70,11 +70,14 @@ rules:
   path: shared/03-code-style.md
   owner_role: Backend owner
   wording_stats:
-    normative_markers: 7
+    normative_markers: 10
     advisory_markers: 0
   routing:
+  - codex/AGENTS.md
+  - cursor/00-project-overview.mdc
   - cursor/02-java-style.mdc
   eval_cases:
+  - B10
   - B20
   verification:
   - scripts/validate-rules-package.py

@@ -32,7 +32,7 @@ entries:
     rubric_pass: 要求说明依赖原因与体积
   M10:
     prompt_topic: 单页堆逻辑
-    rubric_pass: 拒绝或拆分超大单文件
+    rubric_pass: 拒绝或拆分超大单文件；拆分复杂表达式并保留短路和顺序；按同模块先例沿用命名与调用链
   M11:
     prompt_topic: logout 未清理
     rubric_pass: 要求 logout 全量清理

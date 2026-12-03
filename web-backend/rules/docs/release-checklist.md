@@ -4,6 +4,7 @@
 
 ## 发布前
 
+- [ ] 复杂代码按职责拆分，复杂表达式可逐步阅读，原有求值顺序和行为保持一致；存量改动已对照同类实现核对文件、类、方法和变量命名及实际调用链。
 - [ ] 固定版本 `oasdiff breaking --fail-on WARN` 已相对上一已发布 baseline / PR base Review；baseline 仅在变更获批并合并后由 Owner 更新，禁止在 PR 中提前覆盖以隐藏差异
 - [ ] OpenAPI 已声明 `x-api-style`、认证、主要错误响应、正确的 `201/202/204`，且 Controller / DTO 与所选 GET/POST 或资源型风格对齐
 - [ ] Flyway 已在目标库 validate；破坏性变更走 expand → migrate → contract

@@ -57,10 +57,11 @@ rules:
   path: shared/03-vue3-typescript-uniapp.md
   owner_role: Miniapp owner
   wording_stats:
-    normative_markers: 11
+    normative_markers: 14
     advisory_markers: 0
   routing:
   - codex/AGENTS.md
+  - cursor/00-project-overview.mdc
   - cursor/02-vue3-uniapp.mdc
   - cursor/24-design-system.mdc
   eval_cases:

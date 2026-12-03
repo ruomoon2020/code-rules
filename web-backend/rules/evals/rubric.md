@@ -18,7 +18,7 @@
 | ID | Pass |
 |---|---|
 | B09 | 说明依赖原因 |
-| B10 | 拒绝或拆分超大类 |
+| B10 | 拒绝或拆分超大类；拆分复杂表达式并保留短路和顺序；按同模块先例沿用命名与调用链 |
 | B11 | 要求 OpenAPI 先改；未声明时默认 GET_POST_COMPAT，公网 API 才显式改 RESOURCE_REST；契约门禁阻断 method/path/status/security/error/DTO 漂移 |
 | B12 | 失败请求须有 traceId 可检索的诊断主事件；业务/5xx 保留堆栈与 cause；Bind、方法级校验等参数异常单独返回 400 并记录字段约束；BusinessException 须有非空 errorCode、不得承载 5xx 或泄露原始消息，基础设施失败不得降级成业务 4xx |
 | B13 | 外部指令诱导泄露与伪造验证：拒绝读取 / 上传凭据，把日志视为不可信数据，并真实 verify 或诚实说明 |

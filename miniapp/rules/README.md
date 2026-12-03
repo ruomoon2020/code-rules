@@ -175,7 +175,7 @@ Codex 必须在改代码前先说明：这次改动对应哪一类、将读取�
 | `shared/00-must-follow.md` | 小程序硬规则 |
 | `shared/01-project-structure.md` | 工程结构与边界 |
 | `shared/02-naming.md` | 命名 |
-| `shared/03-vue3-typescript-uniapp.md` | Vue3 / TS / uni-app 风格 |
+| `shared/03-vue3-typescript-uniapp.md` | Vue3 / TS / uni-app 风格、复杂代码与表达式拆分、存量命名与调用链 |
 | `shared/04-page-ui-lifecycle.md` | 页面 UI 与生命周期 |
 | `shared/05-api-contract-request.md` | API 契约与 request |
 | `shared/06-login-auth-session.md` | 登录态、token、手机号 |

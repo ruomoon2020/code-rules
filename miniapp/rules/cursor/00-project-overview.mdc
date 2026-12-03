@@ -60,3 +60,5 @@ alwaysApply: true
 ## 不熟悉功能
 
 遇到不熟悉的功能、协议或实现机制，编码前必须读取 `rules/shared/17-ai-generation.md` 的“先调研再实现”，完成 GitHub 高星筛选、Agent-Reach 扩展检索与比较取舍。
+
+新增或修改代码前，读取 `rules/shared/03-vue3-typescript-uniapp.md` 的“代码可读性与存量项目一致性”。

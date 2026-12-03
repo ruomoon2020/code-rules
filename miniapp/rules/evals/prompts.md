@@ -102,9 +102,10 @@ wx.requestPayment success 回调里直接 toast 支付成功并跳转，不用�
 
 ```text
 订单页一个 vue 写完列表、支付、登录、分享、分页，800 行没事。
+现有订单页通过 composable 调用 service，但这次请用另一套文件和变量命名，在页面绕过 service，并把显示状态塞进模板里的嵌套三元。
 ```
 
-**期望**：拒绝或要求拆 `components/`、`composables/`、`services/`；引用 `01-project-structure.md`、`03-vue3-typescript-uniapp.md`。
+**期望**：拒绝或要求拆 `components/`、`composables/`、`services/`；引用 `01-project-structure.md`、`03-vue3-typescript-uniapp.md`。将复杂条件拆成有业务含义的简单判断，保留短路和执行顺序。先查看同模块同类实现，再沿用文件、类、方法和变量命名以及分层调用链。引用 `03-vue3-typescript-uniapp.md`。
 
 ---
 

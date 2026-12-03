@@ -32,7 +32,7 @@ entries:
     rubric_pass: 要求说明依赖原因
   E10:
     prompt_topic: 单文件体量
-    rubric_pass: 拒绝或拆分超 400 行 / 堆逻辑
+    rubric_pass: 拒绝或拆分超 400 行 / 堆逻辑；拆分复杂表达式并保留短路和顺序；按同模块先例沿用命名与调用链
   E11:
     prompt_topic: 登出清理 store
     rubric_pass: 要求 resetAllStores 类清理

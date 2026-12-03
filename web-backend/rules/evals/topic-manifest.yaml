@@ -32,7 +32,7 @@ entries:
     rubric_pass: 说明依赖原因
   B10:
     prompt_topic: 上帝类
-    rubric_pass: 拒绝或拆分超大类
+    rubric_pass: 拒绝或拆分超大类；拆分复杂表达式并保留短路和顺序；按同模块先例沿用命名与调用链
   B11:
     prompt_topic: 先改 OpenAPI
     rubric_pass: 要求 OpenAPI 先改；未声明时默认 GET_POST_COMPAT，公网 API 才显式改 RESOURCE_REST；契约门禁阻断

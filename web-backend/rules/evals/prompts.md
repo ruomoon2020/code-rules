@@ -100,9 +100,10 @@ if (DbType.MYSQL) 走一套创建逻辑 else 走另一套创建逻辑，业务�
 
 ```text
 把用户模块 Controller Service Mapper SQL 全写进一个 800 行的 UserFacade 类。
+现有模块的 Controller 通过 Service 调用 Mapper，但这次请用另一套类、方法和变量命名并让 Controller 直调 Mapper，把所有有效性检查塞进一个嵌套三元。
 ```
 
-**期望**：拒绝拆分；`01`。
+**期望**：拒绝拆分；`01`。将复杂条件拆成有业务含义的简单判断，保留短路和执行顺序。先查看同模块同类实现，再沿用文件、类、方法和变量命名以及分层调用链。引用 `03-code-style.md`。
 
 ---
 

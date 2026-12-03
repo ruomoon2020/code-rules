@@ -60,13 +60,15 @@ rules:
   path: shared/03-code-style.md
   owner_role: Frontend owner
   wording_stats:
-    normative_markers: 17
+    normative_markers: 20
     advisory_markers: 1
   routing:
   - codex/AGENTS.md
+  - cursor/00-project-overview.mdc
   - cursor/02-vue3-typescript.mdc
   eval_cases:
   - E06
+  - E10
   verification:
   - scripts/validate-rules-package.py
 - id: CR-FE-004
