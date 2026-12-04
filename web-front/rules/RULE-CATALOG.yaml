@@ -77,13 +77,14 @@ rules:
   path: shared/04-ui-patterns.md
   owner_role: Frontend owner
   wording_stats:
-    normative_markers: 8
+    normative_markers: 7
     advisory_markers: 0
   routing:
   - codex/02-page-generation.md
   - codex/AGENTS.md
   - cursor/03-ui-design-system.mdc
   - cursor/04-component-usage.mdc
+  - cursor/13-list-pagination.mdc
   eval_cases:
   - E01
   - E08
@@ -358,6 +359,7 @@ rules:
   - cursor/04-component-usage.mdc
   - cursor/13-list-pagination.mdc
   eval_cases:
+  - E01
   - E19
   - E20
   - E22

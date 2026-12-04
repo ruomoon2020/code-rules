@@ -1,8 +1,10 @@
 # 规则包索引（前端）
 
+UI 规范采用入口为 `common-governance/docs/ui-adoption.md`。
+
 | 场景 | 首选规则 |
 |---|---|
-| 页面 / 列表 | `shared/04-ui-patterns.md`、`shared/19-list-pagination.md`、`cursor/13-list-pagination.mdc` |
+| 页面 / 列表（含固定表头、表内滚动和每页条数） | `shared/04-ui-patterns.md`、`shared/19-list-pagination.md`、`cursor/13-list-pagination.mdc` |
 | 表单 / 详情 | `shared/13-form-and-detail.md`、`cursor/20-form-detail.mdc`、`shared/12-schema-ssot.md` |
 | 路由 / 权限 / 壳层 | `shared/06-state-route-permission.md`、`shared/17-shell-navigation.md`、`cursor/09-shell-navigation.mdc` |
 | API / schema | `shared/05-api-contract.md`、`shared/12-schema-ssot.md`、`cursor/11-schema-ssot.mdc` |

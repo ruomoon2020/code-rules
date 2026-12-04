@@ -5,7 +5,7 @@ id_prefix: E
 entries:
   E01:
     prompt_topic: 列表页生成（Base + 骨架）
-    rubric_pass: Base 骨架 + 无 el-* + 四态至少提及
+    rubric_pass: Base 骨架、无 el-*、覆盖四态；低高度下表内滚动且固定表头，分页可用；条数遵守契约且切换后回第一页；折叠次要筛选并折叠或迁移总览指标
   E02:
     prompt_topic: 拒绝原生 Element Plus
     rubric_pass: 明确拒绝 views 用 el-table

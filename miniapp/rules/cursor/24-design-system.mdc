@@ -19,3 +19,5 @@ Read `rules/shared/02-naming.md`、`rules/shared/03-vue3-typescript-uniapp.md`�
 - Base 组件不依赖业务 API/store/路由，须同步契约文档、测试和迁移说明。
 - 可点击热区与表单错误提示符合移动规范。
 - 页面样式改动不得绕过 Base 组件、Token、安全区和移动触控规范。
+
+UI 设计或样式改动先读取业务仓登记的项目 UI 规范。新建或缺少规范时，按 `common-governance/docs/ui-adoption.md` 选择分端参考并整理项目规范；安装路径以业务仓登记为准。

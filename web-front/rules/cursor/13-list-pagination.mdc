@@ -1,5 +1,5 @@
 ---
-description: 列表分页、筛选与请求竞态
+description: 列表分页、每页条数、固定表头、表内滚动与请求竞态
 globs:
   - "src/views/**/*.vue"
   - "src/views/**/*.ts"
@@ -9,6 +9,8 @@ alwaysApply: false
 ---
 
 # 列表分页与表格状态
+
+- 固定表头、表内滚动及高度不足时的布局取舍见 `rules/shared/04-ui-patterns.md`。
 
 - 分页 / 筛选 / 排序须**单一数据源**；筛选或 pageSize 变化 → `page = 1`。字段名是 `page`，禁止 `pageNo` / `pageNum`。
 - 排序请求使用 `sortField`、`sortOrder`。`sortOrder` 只传 `asc` / `desc`，组件的 `ascending` / `descending` 先映射。

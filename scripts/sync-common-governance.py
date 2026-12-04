@@ -37,6 +37,14 @@ DOCS = (
     "branch-protection.md",
     "git-pr-governance.md",
     "migration-baseline.md",
+    "ui-adoption.md",
+    "ui-adoption-evals.md",
+    "ui-project-template.md",
+    "ui-web.md",
+    "ui-ios.md",
+    "ui-android.md",
+    "ui-wechat.md",
+    "ui-android-tablet.md",
 )
 STATIC_PACKAGE_FILES = (
     "README.md",

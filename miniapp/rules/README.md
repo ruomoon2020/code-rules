@@ -1,5 +1,7 @@
 # 小程序研发规则包
 
+项目级 UI 规范采用与分端参考见 `common-governance/docs/ui-adoption.md`。
+
 版本见 `VERSION`，变更见 `CHANGELOG.md`。维护者发版见 `RELEASE.md`。
 
 本目录是 Vue 3 + TypeScript + uni-app 小程序项目的规则执行入口，覆盖页面与分包、API 契约、登录态、隐私授权、支付分享、弱网恢复、内容安全、包体积和多平台差异，并为 Codex 与 Cursor 提供按场景加载的路由。

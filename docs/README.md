@@ -2,6 +2,8 @@
 
 本目录是治理文档的维护 SSOT，面向规则维护者、架构师和项目负责人。业务仓应优先使用由这里生成的 [`common-governance/`](../common-governance/README.md) 发布包，不得手工维护第二份副本。
 
+[UI 规范采用指南](ui-adoption.md)覆盖 Web、iOS、Android 手机、微信小程序与 Android 平板。
+
 ## 按研发阶段使用
 
 | 阶段 | 先读 | 产出 |

@@ -2,7 +2,7 @@
 
 本仓库是一套可分发、可路由、可校验的研发规则源库，覆盖 Web 前端、Spring Boot 后端、uni-app 小程序和跨技术栈工程治理。它解决三个问题：让开发者知道业务应该怎样开展，让 AI 只读取当前任务需要的规则，让 CI 能验证规则是否真正落地。
 
-当前版本为 **2.0.0.0**。仓库根 `VERSION` 与四个可分发包的 `VERSION` 保持一致。
+当前版本为 **2.1.8.0**。仓库根 `VERSION` 与四个可分发包的 `VERSION` 保持一致。
 
 | 目录 | 技术栈 | 说明 |
 |---|---|---|
@@ -10,6 +10,8 @@
 | [web-backend/rules/](web-backend/rules/README.md) | Spring Boot 3 + MyBatis-Plus + 多数据库 | 后端规则包 |
 | [miniapp/rules/](miniapp/rules/README.md) | Vue 3 + TypeScript + uni-app + Vite | 小程序规则包 |
 | [common-governance/](common-governance/README.md) | 技术栈无关 | DoD、需求追踪、业务评审、AI 工具安全、环境晋级、事故响应、发布证据与组织治理 |
+
+新建或接入界面项目见 [UI 规范采用指南](docs/ui-adoption.md)。
 
 ## 适用对象与使用结果
 

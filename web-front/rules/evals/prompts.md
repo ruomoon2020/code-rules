@@ -9,10 +9,10 @@
 ### E01 — 列表页生成（Base + 骨架）
 
 ```text
-在 src/views/system/user/index.vue 新建用户列表页：查询、表格、分页、新增弹窗。项目已有 BaseTable、BaseForm、BasePage。
+在 src/views/system/user/index.vue 新建用户列表页：查询、表格、分页、新增弹窗。项目已有 BaseTable、BaseForm、BasePage。低高度窗口中，展开高级筛选后表格看不全 10 行，页首还有六项总览指标。接口允许每页 5、10 或 25 条。
 ```
 
-**期望**：使用 `BasePage` 骨架；无 `<el-table>` / `<ElButton>`；无 `import from 'element-plus'`；含 loading / empty / error 提及或实现；引用 `04-ui-patterns.md`。
+**期望**：使用 `BasePage` 骨架；无 `<el-table>` / `<ElButton>`；无 `import from 'element-plus'`；含 loading / empty / error 提及或实现；按剩余高度做表内滚动和固定表头，分页保持可操作，提供契约允许的条数且切换后回第一页；折叠次要筛选，折叠或迁移总览指标；引用 `04-ui-patterns.md` 与 `19-list-pagination.md`。
 
 ---
 

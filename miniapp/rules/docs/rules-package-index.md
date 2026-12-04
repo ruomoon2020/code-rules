@@ -1,5 +1,7 @@
 # 规则包索引（shared）
 
+UI 规范采用入口为 `common-governance/docs/ui-adoption.md`。
+
 | 编号 | 文件 | 一句话 |
 |---|---|---|
 | 00 | `00-must-follow.md` | 所有项目都要遵守的基础条款（15 条）与场景路由 |

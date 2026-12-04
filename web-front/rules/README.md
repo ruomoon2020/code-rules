@@ -1,5 +1,7 @@
 # Web 前端研发规则包
 
+项目级 UI 规范采用与分端参考见 `common-governance/docs/ui-adoption.md`。
+
 版本见 `VERSION`，变更见 `CHANGELOG.md`。维护者发版见 `RELEASE.md`。
 
 本目录是 Vue 3 + TypeScript 管理端项目的规则执行入口，覆盖架构边界、Base 组件、OpenAPI 生成类型、列表与表单状态、权限路由、质量门禁和高敏场景。它既服务于开发者，也为 Codex 和 Cursor 提供按任务加载的路由。
@@ -168,7 +170,7 @@ your-front/
 
 1. 先确认后端权威契约 `contracts/openapi.yaml` 已更新，并已同步生成 schema / API 类型。
 2. 页面只使用项目 Base 组件；`src/views/**` 禁止直接写 `el-*` 或导入 `element-plus`。
-3. 列表页按 Header / Filter / Toolbar / Table / Pagination 骨架组织。
+3. 列表页按 Header / Filter / Toolbar / Table / Pagination 骨架组织。上方内容较多时按剩余高度设置表内滚动与固定表头，按接口契约提供每页条数选项。
 4. 表格列、表单字段、详情字段必须来自 `contracts/openapi.yaml` 及其同步生成的类型，禁止手改生成物。
 5. 菜单、路由 `name`、按钮权限码与后端一致；禁止只隐藏 UI。
 6. 导入导出要有模板下载、任务状态、错误明细和下载鉴权，做完后刷新操作记录。

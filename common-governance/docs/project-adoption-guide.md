@@ -7,6 +7,8 @@
 已有项目先填写 `examples/PROJECT_RULES.md.sample`，把真实目录、构建命令、契约现状、采纳级别和测试治理参数放进项目覆盖层。通用规则继续表达目标状态；存量偏差按 [`migration-baseline.md`](migration-baseline.md) 建立机器基线，二者不得混写。
 
 ---
+界面项目完成技术栈选型后，按 [UI 规范采用指南](ui-adoption.md)登记项目规范。
+
 
 ## 0. 先选部署形态
 

@@ -26,6 +26,10 @@
 4. **编辑成功**：通常保持当前 `page` 与筛选条件，刷新当前页数据。
 5. **新增成功**：是否回到第一页由业务约定；默认「仍停留当前筛选，回到第 1 页展示新数据」须在 PR 说明中写清。
 
+## 每页条数
+
+管理列表使用 offset 分页且契约支持多种 `pageSize` 时，通过项目分页组件提供可选条数。默认值和选项按接口允许值、典型任务与渲染性能确定。空间紧张时可提供 5 条等较小选项，允许表体滚动查看当前页其余记录。切换条数回到第一页，并保持筛选与排序。Ant Design Pagination 可使用 `showSizeChanger` 与 `pageSizeOptions`。[Ant Design Pagination](https://ant.design/components/pagination/)
+
 ## 批量操作后刷新
 
 1. 批量删除、批量启用、批量停用、批量分配等操作成功后，必须清空当前 selection，避免旧选中项继续参与下一次操作。

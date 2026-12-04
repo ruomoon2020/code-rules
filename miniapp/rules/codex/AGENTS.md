@@ -4,6 +4,8 @@
 
 技术栈：Vue 3 + TypeScript + uni-app + Vite。目标端为小程序优先，暂不覆盖 App / nvue / 原生插件。
 
+UI 设计或样式改动先读取业务仓登记的项目 UI 规范。新建或缺少规范时，按 `common-governance/docs/ui-adoption.md` 选择分端参考并整理项目规范；安装路径以业务仓登记为准。
+
 ## 每次改代码前必读
 
 1. `rules/codex/01-before-editing.md`

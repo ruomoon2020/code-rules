@@ -2,6 +2,8 @@
 
 本仓库为企业级 Vue 3 前端项目。Codex 必须以 `rules/` 作为 AI 规则唯一入口，不得使用已废弃的 `rules.md`。
 
+UI 设计或样式改动先读取业务仓登记的项目 UI 规范。新建或缺少规范时，按 `common-governance/docs/ui-adoption.md` 选择分端参考并整理项目规范；安装路径以业务仓登记为准。
+
 ## 每次改代码前必读
 
 1. `rules/codex/01-before-editing.md`
@@ -28,7 +30,7 @@
 | 任意前端改动 | `rules/codex/01-before-editing.md`、`rules/shared/00-must-follow.md` |
 | 立项 / 架构方案 / 上线评审 | `common-governance/docs/architect-engineering-checklist.md`、`common-governance/docs/definition-of-done.md`、`common-governance/docs/dod-maturity-mapping.md` |
 | 需求分析 / 业务 PR / 缺陷修复 | `common-governance/docs/requirements-traceability.md`、`common-governance/docs/business-correctness-review.md` |
-| 写 `src/views/**` 页面（列表 / 查询 / 表格） | `rules/shared/04-ui-patterns.md`、`rules/shared/11-base-components-context.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/19-list-pagination.md`、`rules/codex/02-page-generation.md` |
+| 写 `src/views/**` 页面（列表 / 查询 / 表格 / 固定表头 / 表内滚动 / 每页条数） | `rules/shared/04-ui-patterns.md`、`rules/shared/11-base-components-context.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/19-list-pagination.md`、`rules/codex/02-page-generation.md` |
 | 表单 / 详情 / 弹窗 | `rules/shared/13-form-and-detail.md`、`rules/shared/12-schema-ssot.md`、`rules/codex/02-page-generation.md` |
 | 成熟后台二开 / CRUD / 菜单 / 树表 / 主子表 | `rules/shared/22-business-module-extension.md`、`rules/docs/business-feature-playbook-frontend.md`、`rules/shared/06-state-route-permission.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/14-upload-import-export.md`、`rules/shared/17-shell-navigation.md` |
 | `src/api/**`、schema、generated | `rules/shared/05-api-contract.md`、`rules/shared/12-schema-ssot.md`、`rules/codex/04-api-and-schema.md` |
