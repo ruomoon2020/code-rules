@@ -32,14 +32,23 @@ class AuditLogControllerIT {
 
     @Test
     void page_should_return_paged_audit_structure() throws Exception {
-        mockMvc.perform(get("/api/v1/system/audit-logs?page=1&pageSize=20"))
+        mockMvc.perform(get("/api/v1/system/audit-logs?pageNum=1&pageSize=20"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
                 .andExpect(jsonPath("$.traceId").exists())
-                .andExpect(jsonPath("$.data.page").value(1))
+                .andExpect(jsonPath("$.data.pageNum").value(1))
                 .andExpect(jsonPath("$.data.pageSize").value(20))
                 .andExpect(jsonPath("$.data.total").exists())
                 .andExpect(jsonPath("$.data.records").isArray());
+    }
+
+    @Test
+    void page_should_reject_legacy_parameters_and_zero() throws Exception {
+        for (String query : new String[]{"page=2", "pageNo=2", "pageNum=1&page=2", "pageNum=0"}) {
+            mockMvc.perform(get("/api/v1/system/audit-logs?" + query))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"));
+        }
     }
 
     @Test

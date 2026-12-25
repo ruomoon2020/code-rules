@@ -17,7 +17,8 @@ mvn verify
 | 变更 | 必读与验证指针 |
 |---|---|
 | 架构、模块、对象模型 | `01-project-structure.md`、`11-domain-model.md`、`12-dto-mapping.md`、ArchUnit |
-| API、校验、错误、分页 | `04-rest-api-design.md`、`05-openapi-contract.md`、`08-exception-errorcodes.md`、`13-validation.md`、`19-pagination-query.md` |
+| 建表与业务写入（核对 UTF-8、表和列注释、四个审计字段、技术主键发号与十进制字符串契约、列表/详情/导出过滤、软删除条件更新及永久唯一/可复用键策略） | `02-naming.md`、`04-rest-api-design.md`、`07-persistence-mybatis.md` |
+| API、校验、错误、分页（核对 `pageNum` 从 1 开始，旧字段和零基页返回 400；响应含 `pageNum`、`pageSize`、`total`、`records`） | `04-rest-api-design.md`、`05-openapi-contract.md`、`08-exception-errorcodes.md`、`13-validation.md`、`19-pagination-query.md` |
 | SQL、事务、并发 | `07-persistence-mybatis.md`、`18-idempotency-concurrency.md` |
 | 权限、租户、敏感数据 | `06-security-authz.md`、`24-data-access-cache.md`、`29-data-privacy-lifecycle.md` |
 | 导入导出、任务、事件、外部调用 | `14-file-import-export.md`、`17-messaging-async.md`、`25-jobs-scheduling.md`、`28-external-integration.md`、`39-event-contracts.md` |

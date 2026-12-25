@@ -62,7 +62,7 @@
 ## 路径触发
 
 - 编辑 `**/modules/**`、`**/ruoyi-modules/**`、`**/yudao-module-*/**`、`**/sql/**/*menu*.sql` → 追加读取 `43` + `docs/business-feature-playbook.md`。
-- 编辑 `**/db/migration/**` → 追加读取 `02-naming.md`、`07-persistence-mybatis.md`、`43-business-module-extension.md` + `docs/business-feature-playbook.md`；逻辑删除、删除唯一标记、索引命名和 UTC 时间默认值以这些规则为准。
+- 编辑 `**/db/migration/**` → 追加读取 `02-naming.md`、`07-persistence-mybatis.md`、`43-business-module-extension.md` + `docs/business-feature-playbook.md`；逻辑删除、有效行唯一索引、索引命名和 UTC 时间默认值以这些规则为准。
 - 编辑 `**/common/**`、`**/framework/**`、`**/core/**`、`**/starter/**`、`**/system/**`、`**/generator/**`、`**/gen/**` → 追加读取 `43` §公共模块例外 + `30-ownership-adr.md`。
 - 编辑 `contracts/openapi.yaml` 或等价契约文件 → 追加读取 `05-openapi-contract.md` + `12-dto-mapping.md`。
 - 编辑 `**/domain/**`、`**/model/**`、聚合根或 Entity 边界相关代码 → 追加读取 `11-domain-model.md`。
@@ -82,7 +82,7 @@
 
 - 没有写明，而且看不出租户时：轻量分层，Request / Response，查询 GET、写入 POST，单租户，SQL 只访问本模块的表（`CRUD_LITE`、`ENTITY_REQUEST_RESPONSE`、`GET_POST_COMPAT`、`NONE`）。已有 `tenant_id`、租户插件或拦截器时，沿用共享表加租户列（`SHARED_COLUMN`）。
 - Controller 禁止直接调用 Mapper。`domain` 禁止依赖 Spring Web、MyBatis、HTTP Client。
-- 禁止 Entity 作为 API body；OpenAPI 为先。分页使用 `page`、`pageSize`、`total`、`records`，`page` 从 1 开始。
+- 禁止 Entity 作为 API body；OpenAPI 为先。分页使用 `pageNum`、`pageSize`、`total`、`records`，`pageNum` 从 1 开始。收到 `page`、`pageNo` 或零基页返回 HTTP 400。
 - 禁止用户输入进入 SQL `${}`；排序字段走白名单。
 - 写操作 `@Transactional` 在 Service 层。多库方言仅在 XML、databaseId、Flyway。
 - 默认鉴权并校验权限码。密码使用带盐慢哈希。日志禁止密码、Token、完整证件号和完整请求体。

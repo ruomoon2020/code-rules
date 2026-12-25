@@ -98,6 +98,7 @@ rules:
   - B11
   - B25
   - B51
+  - B64
   - B67
   - B68
   verification:
@@ -156,7 +157,7 @@ rules:
   path: shared/07-persistence-mybatis.md
   owner_role: Backend owner
   wording_stats:
-    normative_markers: 44
+    normative_markers: 39
     advisory_markers: 1
   routing:
   - codex/03-domain-persistence.md

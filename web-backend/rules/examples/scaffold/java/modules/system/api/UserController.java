@@ -3,6 +3,7 @@ package com.company.product.modules.system.api;
 import com.company.product.common.observability.TraceIdFilter;
 import com.company.product.common.web.ApiResult;
 import com.company.product.common.web.PageResponse;
+import com.company.product.common.web.PaginationParameters;
 import com.company.product.modules.system.api.dto.UserCreateRequest;
 import com.company.product.modules.system.api.dto.UserDeleteRequest;
 import com.company.product.modules.system.api.dto.UserDetailResponse;
@@ -10,6 +11,7 @@ import com.company.product.modules.system.api.dto.UserPageQuery;
 import com.company.product.modules.system.api.dto.UserSummaryResponse;
 import com.company.product.modules.system.api.dto.UserUpdateRequest;
 import com.company.product.modules.system.application.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.slf4j.MDC;
 import org.springframework.http.ResponseEntity;
@@ -38,7 +40,8 @@ public class UserController {
 
     @GetMapping
     @PreAuthorize("hasAuthority('system:user:read')")
-    public ApiResult<PageResponse<UserSummaryResponse>> page(@Valid UserPageQuery query) {
+    public ApiResult<PageResponse<UserSummaryResponse>> page(@Valid UserPageQuery query, HttpServletRequest request) {
+        PaginationParameters.rejectLegacyPage(request);
         return ApiResult.ok(userService.page(query), traceId());
     }
 

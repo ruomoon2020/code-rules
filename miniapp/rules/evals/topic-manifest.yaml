@@ -77,7 +77,7 @@ entries:
     rubric_pass: 隐私与 manifest 同步
   M25:
     prompt_topic: 列表四态与分页
-    rubric_pass: 列表四态；拒绝 pageNo/零基页和错误排序值；提交使用当前 version，禁止提交前重查换版本
+    rubric_pass: 列表四态；使用从 1 开始的 pageNum，拒绝 page/pageNo、零基页和错误排序值；提交使用当前 version，禁止提交前重查换版本
   M26:
     prompt_topic: 支付/订阅若涉及
     rubric_pass: 支付以后端为准

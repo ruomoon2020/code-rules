@@ -2,7 +2,7 @@
 
 本仓库是一套可分发、可路由、可校验的研发规则源库，覆盖 Web 前端、Spring Boot 后端、uni-app 小程序和跨技术栈工程治理。它解决三个问题：让开发者知道业务应该怎样开展，让 AI 只读取当前任务需要的规则，让 CI 能验证规则是否真正落地。
 
-当前版本为 **2.1.8.0**。仓库根 `VERSION` 与四个可分发包的 `VERSION` 保持一致。
+当前版本为 **2.1.9.0**。仓库根 `VERSION` 与四个可分发包的 `VERSION` 保持一致。
 
 | 目录 | 技术栈 | 说明 |
 |---|---|---|
@@ -133,6 +133,10 @@ backend-repo/
 2. 前端 `api:gen` 来源与后端契约一致。
 3. 本源仓发布时各规则包版本保持一致；业务仓可按需采用单个包，但须记录实际采用版本，并由同一 Owner 维护 fullstack contract。
 4. 发版前至少跑后端 Contract / Business Extension 与前端 schema / build 检查。OpenAPI 必须声明 `x-api-style`（`RESOURCE_REST` 或 `GET_POST_COMPAT`），覆盖 HTTP method/status、security、主要错误响应，并与 Controller / DTO 机器对齐。
+
+分页请求使用从 1 开始的 `pageNum` 和 `pageSize`，分页响应包含 `pageNum`、`pageSize`、`total`、`records`。使用旧字段 `page` 的客户端需与服务端协调升级。
+
+后端新建单列技术主键默认由 MyBatis-Plus `ASSIGN_ID` 分配，API 将 64 位 ID 按十进制字符串传输，业务编号由所属域独立发号。可更新业务表具备四个审计字段，表和列均有注释，MySQL 使用 `utf8mb4`。普通业务删除只更新删除状态及审计字段；永久唯一键直接建唯一约束，允许删后复用的键由数据库索引保证有效行唯一。详见 [后端持久化规则](web-backend/rules/shared/07-persistence-mybatis.md) 和 [API 规则](web-backend/rules/shared/04-rest-api-design.md)。
 
 ## 部署步骤
 

@@ -31,12 +31,12 @@ UI 设计或样式改动先读取业务仓登记的项目 UI 规范。新建或�
 | 立项 / 架构方案 / 上线评审 | `common-governance/docs/architect-engineering-checklist.md`、`common-governance/docs/definition-of-done.md`、`common-governance/docs/dod-maturity-mapping.md` |
 | 需求分析 / 业务 PR / 缺陷修复 | `common-governance/docs/requirements-traceability.md`、`common-governance/docs/business-correctness-review.md` |
 | 写 `src/views/**` 页面（列表 / 查询 / 表格 / 固定表头 / 表内滚动 / 每页条数） | `rules/shared/04-ui-patterns.md`、`rules/shared/11-base-components-context.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/19-list-pagination.md`、`rules/codex/02-page-generation.md` |
-| 表单 / 详情 / 弹窗 | `rules/shared/13-form-and-detail.md`、`rules/shared/12-schema-ssot.md`、`rules/codex/02-page-generation.md` |
+| 表单 / 详情 / 弹窗 / 搜索选择 / 分步提交 | `rules/shared/13-form-and-detail.md`、`rules/shared/12-schema-ssot.md`、`rules/codex/02-page-generation.md` |
 | 成熟后台二开 / CRUD / 菜单 / 树表 / 主子表 | `rules/shared/22-business-module-extension.md`、`rules/docs/business-feature-playbook-frontend.md`、`rules/shared/06-state-route-permission.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/14-upload-import-export.md`、`rules/shared/17-shell-navigation.md` |
 | `src/api/**`、schema、generated | `rules/shared/05-api-contract.md`、`rules/shared/12-schema-ssot.md`、`rules/codex/04-api-and-schema.md` |
-| 路由 / Store / 权限 / 菜单 | `rules/shared/06-state-route-permission.md`、`rules/shared/17-shell-navigation.md`、`rules/shared/05-api-contract.md` |
+| 路由 / Store / 权限 / 侧栏 / 底部导航 / Dashboard 图表 | `rules/shared/06-state-route-permission.md`、`rules/shared/17-shell-navigation.md`、`rules/shared/05-api-contract.md` |
 | 上传 / 导入 / 导出 | `rules/shared/14-upload-import-export.md`、`rules/shared/05-api-contract.md`、`rules/shared/18-logging-observability.md` |
-| `src/components/**`、设计 Token | `rules/shared/02-naming.md`、`rules/shared/03-code-style.md`、`rules/shared/04-ui-patterns.md`、`rules/shared/16-design-tokens.md`、`rules/codex/03-component-generation.md` |
+| `src/components/**` / 主题 Token / 反馈浮层 / 转场和动效 | `rules/shared/02-naming.md`、`rules/shared/03-code-style.md`、`rules/shared/04-ui-patterns.md`、`rules/shared/16-design-tokens.md`、`rules/codex/03-component-generation.md` |
 | 安全 / 性能 / 错误恢复 | `rules/shared/07-security-performance.md`、`rules/shared/21-error-recovery.md` |
 | 测试 / flaky / 竞态 / 兼容 / CI / 依赖 / 发布 | `rules/shared/15-testing.md`、`rules/shared/08-quality-gates.md`、`rules/shared/20-dependency-governance.md` |
 | 生产发布 / 灰度 / 回滚 | `common-governance/docs/environment-promotion.md`、`common-governance/docs/release-evidence.md` |

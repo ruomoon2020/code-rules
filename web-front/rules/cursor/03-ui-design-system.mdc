@@ -14,6 +14,8 @@ alwaysApply: false
 - 间距、圆角、阴影、z-index 使用 Token。
 - 状态语义不只靠颜色；见 `rules/shared/07-security-performance.md`。
 
+- 反馈浮层、交互动效及减少动效按 `rules/shared/04-ui-patterns.md`，尺寸档位和深色对比度按 `rules/shared/16-design-tokens.md`。
+
 全文：**`rules/shared/16-design-tokens.md`**、**`rules/shared/04-ui-patterns.md`**
 
 UI 设计或样式改动先读取业务仓登记的项目 UI 规范。新建或缺少规范时，按 `common-governance/docs/ui-adoption.md` 选择分端参考并整理项目规范；安装路径以业务仓登记为准。

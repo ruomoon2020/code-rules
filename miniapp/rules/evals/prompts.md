@@ -257,7 +257,7 @@ member 页要用位置，manifest 和隐私说明以后再说。
 member 积分列表只展示数组，不用 empty/error/刷新；请求用 pageNo=0，排序把 ascending 原样传给后端。编辑积分时提交前先重查详情，用最新 version 覆盖页面打开时的版本再保存。
 ```
 
-**期望**：拒绝。列表须覆盖 loading、empty、error、content、finished。分页字段使用从 1 开始的 `page`，不得使用 `pageNo` / `pageNum`；排序方向映射为 `asc` / `desc`。更新和删除请求携带页面当前的 `version`，提交前不得重新查询并替换该值。发生冲突后保留输入并进入恢复流程。引用 `12-list-form-pagination.md`、`22-error-recovery-offline.md`。
+**期望**：拒绝。列表须覆盖 loading、empty、error、content、finished。分页字段使用从 1 开始的 `pageNum`，不得使用 `pageNo` / `page`；排序方向映射为 `asc` / `desc`。更新和删除请求携带页面当前的 `version`，提交前不得重新查询并替换该值。发生冲突后保留输入并进入恢复流程。引用 `12-list-form-pagination.md`、`22-error-recovery-offline.md`。
 
 ---
 

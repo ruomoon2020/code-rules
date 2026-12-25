@@ -31,7 +31,8 @@ contracts/openapi.yaml
 |---|---|
 | 创建资源 | `201 Created` + `Location`；若不支持安全重试，OpenAPI 显式说明 |
 | 部分更新 | `RESOURCE_REST` 使用 `PATCH /resources/{id}`；`GET_POST_COMPAT` 使用 `POST /resources/{id}/update` |
-| 删除资源 | `RESOURCE_REST` 使用 `DELETE /resources/{id}`；`GET_POST_COMPAT` 使用 `POST /resources/{id}/delete`；成功可返回 `204 No Content` |
+| 资源 ID | 64 位数值 ID 在 OpenAPI 和客户端使用十进制字符串；业务编号使用单独字段 |
+| 删除资源 | `RESOURCE_REST` 使用 `DELETE /resources/{id}`；`GET_POST_COMPAT` 使用 `POST /resources/{id}/delete`；成功可返回 `204 No Content`；可更新业务资源执行软删除并记录删除人与时间 |
 | 错误 | operation 显式列出主要 `4xx` / `5xx`，复用 `ApiError` / `components.responses` |
 | 认证 | `securitySchemes` + 顶层或 operation `security`；公开接口显式 `security: []` |
 | 授权 | OpenAPI 表达认证方式，Controller 仍须用 `@PreAuthorize` 或等价机制校验权限码 |

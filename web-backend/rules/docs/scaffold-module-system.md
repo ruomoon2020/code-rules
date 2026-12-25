@@ -6,7 +6,7 @@
 
 接口对象默认用 Request / Response（`ENTITY_REQUEST_RESPONSE`），与 `examples/99-project-local.mdc.sample`、`examples/AGENTS.project-section.md.sample` 一致。旧项目已经稳定使用 DO / DTO / BO / VO（`DO_DTO_BO_VO_QUERY`）时，保持原来的名字和转换关系。新项目不要为了凑齐这些后缀再加一层对象，旧项目也不要只为了统一后缀做大规模改名。
 
-可执行样板默认采用单租户（`NONE`），用户、审计、数据库和 OpenAPI 均不含租户字段。项目已有 `tenant_id`、租户插件或拦截器时改为共享表加租户列（`SHARED_COLUMN`），并在实体、所有查询与写入入口、审计、索引、契约和隔离测试中成套适配。逻辑删除用 `isDeleted` 过滤，`deleteToken` 保证未删除用户名唯一，`deletedAt` 只记录删除时间。
+可执行样板默认采用单租户（`NONE`），用户、审计、数据库和 OpenAPI 均不含租户字段。项目已有 `tenant_id`、租户插件或拦截器时改为共享表加租户列（`SHARED_COLUMN`），并在实体、所有查询与写入入口、审计、索引、契约和隔离测试中成套适配。逻辑删除用 `isDeleted` 过滤，数据库索引保证未删除用户名唯一，`deletedAt` 只记录删除时间。
 
 ## 目录
 

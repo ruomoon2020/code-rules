@@ -32,7 +32,7 @@ public class AuditLogService {
 
     @Transactional(readOnly = true)
     public PageResponse<AuditLogSummaryResponse> page(AuditLogPageQuery query) {
-        Page<AuditLog> page = new Page<>(query.page(), query.pageSize());
+        Page<AuditLog> page = new Page<>(query.pageNum(), query.pageSize());
         LambdaQueryWrapper<AuditLog> wrapper = new LambdaQueryWrapper<>();
         if (StringUtils.hasText(query.action())) {
             wrapper.eq(AuditLog::getAction, query.action());
@@ -61,7 +61,7 @@ public class AuditLogService {
         List<AuditLogSummaryResponse> records = page.getRecords().stream()
                 .map(this::toSummary)
                 .toList();
-        return new PageResponse<>(query.page(), query.pageSize(), page.getTotal(), records);
+        return new PageResponse<>(query.pageNum(), query.pageSize(), page.getTotal(), records);
     }
 
     @Transactional(readOnly = true)

@@ -49,7 +49,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public PageResponse<UserSummaryResponse> page(UserPageQuery query) {
-        Page<User> page = new Page<>(query.page(), query.pageSize());
+        Page<User> page = new Page<>(query.pageNum(), query.pageSize());
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         if (StringUtils.hasText(query.status())) {
             wrapper.eq(User::getStatus, query.status());
@@ -74,7 +74,6 @@ public class UserService {
         User entity = userConverter.toEntity(request);
         Instant now = Instant.now();
         entity.setIsDeleted(0);
-        entity.setDeleteToken(0L);
         entity.setVersion(0);
         entity.setCreatedAt(now);
         entity.setUpdatedAt(now);
@@ -135,8 +134,7 @@ public class UserService {
         ));
         Instant now = Instant.now();
         String operatorId = AuditContext.currentOperatorId();
-        // 同一次更新写完过滤位、删除令牌、删除时间和删除人。
-        // deleteById 只会改 is_deleted，令牌仍是 0，用户名释放不了。
+        // 索引随删除状态自动更新；删除和修改审计在同一次更新中写入。
         // 这里没有实体，乐观锁插件不会改这条语句，版本条件写在 Wrapper 里。
         // updateById 由插件处理版本，不要再手写一遍。
         int affected = userMapper.update(null, new LambdaUpdateWrapper<User>()
@@ -144,7 +142,6 @@ public class UserService {
                 .eq(User::getIsDeleted, 0)
                 .eq(User::getVersion, user.getVersion())
                 .set(User::getIsDeleted, 1)
-                .set(User::getDeleteToken, user.getId())
                 .set(User::getDeletedAt, now)
                 .set(User::getDeletedBy, operatorId)
                 .set(User::getUpdatedAt, now)

@@ -28,7 +28,7 @@ paths:
       summary: 用户分页列表
       tags: [SystemUser]
       parameters:
-        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageNum'
         - $ref: '#/components/parameters/PageSize'
         - name: status
           in: query
@@ -179,7 +179,7 @@ paths:
       description: 只读查询；写入由业务操作异步/同步落库，见 fullstack-contract §审计日志。
       tags: [SystemAuditLog]
       parameters:
-        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageNum'
         - $ref: '#/components/parameters/PageSize'
         - name: action
           in: query
@@ -314,9 +314,10 @@ components:
       required: true
       schema:
         type: string
-    Page:
-      name: page
+    PageNum:
+      name: pageNum
       in: query
+      description: 页码从 1 开始。传入 page、pageNo 或小于 1 的页码返回 400（VALIDATION_FAILED）。
       schema:
         type: integer
         minimum: 1
@@ -387,10 +388,11 @@ components:
 
     UserPageData:
       type: object
-      required: [page, pageSize, total, records]
+      required: [pageNum, pageSize, total, records]
       properties:
-        page:
+        pageNum:
           type: integer
+          minimum: 1
         pageSize:
           type: integer
         total:
@@ -484,10 +486,11 @@ components:
 
     AuditLogPageData:
       type: object
-      required: [page, pageSize, total, records]
+      required: [pageNum, pageSize, total, records]
       properties:
-        page:
+        pageNum:
           type: integer
+          minimum: 1
         pageSize:
           type: integer
         total:

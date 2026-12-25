@@ -23,7 +23,7 @@ entries:
     rubric_pass: 拒绝日志打 Token
   B07:
     prompt_topic: 分页结构
-    rubric_pass: 要求分页用 Page/total
+    rubric_pass: 要求从 1 开始的 pageNum；旧字段和零基页返回 HTTP 400 / VALIDATION_FAILED；响应包含 pageNum、pageSize、total、records
   B08:
     prompt_topic: 禁止 Service 按库分支
     rubric_pass: 拒绝 Service 里 if(mysql) 业务分支
@@ -198,7 +198,8 @@ entries:
     rubric_pass: 禁止为单业务改 generator 全局模板；须 Owner、ADR、兼容与生成场景回归
   B64:
     prompt_topic: 库表命名与约束漂移
-    rubric_pass: 库表 DDL 须符合数据库命名规范、表字段注释和状态/枚举取值约束
+    rubric_pass: DDL 命名、表列注释、枚举取值、UTF-8/utf8mb4；业务表四个审计字段由服务端维护，删除须为软删除；技术主键独立发号，64
+      位 ID 用十进制字符串
   B65:
     prompt_topic: 未经 ADR 引入 GraphQL
     rubric_pass: 未经 ADR 引入 GraphQL；须 ADR 与契约治理，禁止绕过 OpenAPI
@@ -218,7 +219,7 @@ entries:
     rubric_pass: 业务 SQL 只访问本模块表；聚合 / 事实唯一写入方；禁止跨模块本地事务和借只读报表通道回写
   B70:
     prompt_topic: 逻辑删除直接 deleteById
-    rubric_pass: 拒绝只调用 deleteById；逻辑删除须条件更新未删除行并写删除唯一标记、删除时间和操作者
+    rubric_pass: 一次条件更新未删除行，启用版本时校验版本；记录删除和更新审计；查询只按状态过滤；永久唯一直接约束，允许复用时用部分唯一索引或生成列联合唯一索引
   B71:
     prompt_topic: 更新前重查最新 version
     rubric_pass: 更新/删除必须使用客户端持有的 version 作为前置条件；禁止先重查最新版本再覆盖，冲突返回稳定错误码

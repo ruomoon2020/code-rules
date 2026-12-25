@@ -3,10 +3,12 @@ package com.company.product.modules.system.api;
 import com.company.product.common.observability.TraceIdFilter;
 import com.company.product.common.web.ApiResult;
 import com.company.product.common.web.PageResponse;
+import com.company.product.common.web.PaginationParameters;
 import com.company.product.modules.system.api.dto.AuditLogPageQuery;
 import com.company.product.modules.system.api.dto.AuditLogResponse;
 import com.company.product.modules.system.api.dto.AuditLogSummaryResponse;
 import com.company.product.modules.system.application.AuditLogService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.slf4j.MDC;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,7 +33,8 @@ public class AuditLogController {
     }
 
     @GetMapping
-    public ApiResult<PageResponse<AuditLogSummaryResponse>> page(@Valid AuditLogPageQuery query) {
+    public ApiResult<PageResponse<AuditLogSummaryResponse>> page(@Valid AuditLogPageQuery query, HttpServletRequest request) {
+        PaginationParameters.rejectLegacyPage(request);
         return ApiResult.ok(auditLogService.page(query), traceId());
     }
 

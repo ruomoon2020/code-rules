@@ -76,7 +76,7 @@ rules:
   path: web-front/rules/shared/04-ui-patterns.md
   owner_role: Frontend owner
   wording_stats:
-    normative_markers: 7
+    normative_markers: 8
     advisory_markers: 0
   routing:
   - web-front/rules/codex/02-page-generation.md
@@ -566,6 +566,7 @@ rules:
   - B11
   - B25
   - B51
+  - B64
   - B67
   - B68
   verification:
@@ -624,7 +625,7 @@ rules:
   path: web-backend/rules/shared/07-persistence-mybatis.md
   owner_role: Backend owner
   wording_stats:
-    normative_markers: 44
+    normative_markers: 39
     advisory_markers: 1
   routing:
   - web-backend/rules/codex/03-domain-persistence.md

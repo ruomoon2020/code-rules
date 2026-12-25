@@ -16,7 +16,7 @@
 5. 对外 HTTP 接口以 **`contracts/openapi.yaml`**（或项目约定 OpenAPI 路径）为 SSOT；通过 `x-api-style` 声明资源型 REST 或 GET/POST 兼容风格，改接口先改契约再实现。
 6. **禁止**将持久化 `Entity` / `DO` 作为 REST 请求/响应体；默认对外使用 `Request` / `Response` DTO，显式存量命名可使用职责清晰且与 OpenAPI 一致的 DTO / VO / Query。
 7. 统一响应包装与错误体见 `08-exception-errorcodes.md`；`errorCode` 与前端约定一致。
-8. 分页入参/出参使用 `page`、`pageSize`、`total`、`records`，`page` 从 1 开始；禁止改用 `pageNo`、`pageNum` 或把第一页写成 0。见 `19-pagination-query.md`。
+8. 分页入参使用 `pageNum`、`pageSize`，出参使用 `pageNum`、`pageSize`、`total`、`records`，`pageNum` 从 1 开始；禁止改用 `pageNo`、`page` 或把第一页写成 0。见 `19-pagination-query.md`。
 
 ## 持久化（MyBatis-Plus）
 

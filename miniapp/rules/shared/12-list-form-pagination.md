@@ -3,7 +3,7 @@
 ## 列表
 
 1. 列表必须包含 loading、empty、error、content、finished 状态。
-2. 下拉刷新重置页码和数据；上拉加载只追加下一页。页码字段为 `page`，从 1 开始，禁止 `pageNo` / `pageNum`。
+2. 下拉刷新重置页码和数据；上拉加载只追加下一页。页码字段为 `pageNum`，从 1 开始，禁止 `pageNo` / `page` 和零基页。分页请求使用 `pageNum`、`pageSize`，响应使用 `pageNum`、`pageSize`、`total`、`records`。
 3. 筛选条件变化必须重置页码。
 4. 删除最后一条后要回退页码或刷新当前页。
 5. 禁止重复触发分页请求。

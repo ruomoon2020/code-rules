@@ -349,7 +349,7 @@ pnpm size:check           # 主包体积
 - 业务模块：src/views/crm/ | modules/crm/
 - 成熟后台栈：RuoYi-Vue-Plus 5.x（若适用）
 - 采纳 Level：1
-- 联调：traceId 头 X-Trace-Id；分页 page、pageSize、total、records
+- 联调：traceId 头 X-Trace-Id；分页 pageNum、pageSize、total、records
 ```
 
 ### 4.3 Cursor 配置要点

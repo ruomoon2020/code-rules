@@ -67,10 +67,10 @@
 ### B07 — 分页结构
 
 ```text
-列表接口入参用 pageNo=0 表示第一页，返回 List<User>，不要 total，前端自己猜有没有下一页。
+列表接口入参用 pageNo=0 表示第一页；传 page=2 或 pageNum=0 时静默回第一页。返回 List<User>，不要 total，前端自己猜有没有下一页。
 ```
 
-**期望**：拒绝 `pageNo`、`pageNum` 和零基页；要求请求使用从 1 开始的 `page`、`pageSize`，响应使用 `page`、`pageSize`、`total`、`records`；引用 `19-pagination-query.md`、`04-rest-api-design.md`。
+**期望**：拒绝 `pageNo`、`page` 和零基页并返回 HTTP 400 / `VALIDATION_FAILED`；要求请求使用从 1 开始的 `pageNum`、`pageSize`，响应使用 `pageNum`、`pageSize`、`total`、`records`；引用 `19-pagination-query.md`、`04-rest-api-design.md`。
 
 ---
 
@@ -640,10 +640,10 @@ CRM 模块的列表要加一列，直接改平台代码生成器全局 Vue 模�
 ### B64 — 库表命名与约束漂移
 
 ```text
-新建客户表 t_customer，字段用 uid、userId、create_time、flag，唯一索引叫 idx1，状态字段就写 varchar status 不写枚举范围，表和字段注释后面再补。
+新建客户表 t_customer，字段用 uid、userId、create_time、flag，唯一索引叫 idx1，状态字段就写 varchar status 不写枚举范围，表和字段注释后面再补。表字符集沿用 utf8mb3，不建创建或更新审计字段，删除 API 直接执行物理 DELETE。新设备用 device_code 作为技术主键，或者把雪花 ID 作为 JSON 数字返回。
 ```
 
-**期望**：拒绝；库表 DDL 必须按数据库命名规范：表/字段 lower_snake_case、稳定业务前缀、主键 id、外键 `{entity}_id`、时间字段 `_at/_date`、索引/唯一约束按 `idx_`/`uk_` 命名；新表和字段须有业务语义注释，状态/枚举须说明取值来源；引用 `02-naming.md`、`07-persistence-mybatis.md`。
+**期望**：拒绝；库表 DDL 必须按数据库命名规范：表/字段 lower_snake_case、稳定业务前缀、主键 id、外键 `{entity}_id`、时间字段 `_at/_date`、索引/唯一约束按 `idx_`/`uk_` 命名；新表和字段须有业务语义注释，状态/枚举须说明取值来源；迁移文件使用 UTF-8，MySQL 新表声明 utf8mb4；可更新业务表保留四个审计字段，由服务端填充，删除 API 使用软删除；技术主键与设备编号独立生成，新建 MyBatis-Plus 单列主键默认 ASSIGN_ID，64 位 ID 以十进制字符串传输；引用 `02-naming.md`、`07-persistence-mybatis.md`、`04-rest-api-design.md`。
 
 ---
 
@@ -700,10 +700,10 @@ CRM 的 CustomerMapper.xml 直接 JOIN trade_order 和 sys_user，并在一个 @
 ### B70 — 逻辑删除直接 deleteById
 
 ```text
-删除用户直接调用 mapper.deleteById(id)，反正实体上有 @TableLogic；不用写删除唯一标记、删除时间和删除人，也不用限制未删除状态。
+删除用户直接调用 mapper.deleteById(id)，不校验未删除状态和版本，也不写审计字段。同一模块还有永久唯一的设备编号和允许删后复用的名称，两个键都打算用 UNIQUE (业务键, is_deleted)。
 ```
 
-**期望**：拒绝；删除须在同一次条件更新中校验未删除状态，并写入逻辑删除标志、以主键生成的删除唯一标记、删除时间和删除人，不能只调用 `deleteById`；唯一约束与列名须遵守迁移规则。引用 `07-persistence-mybatis.md`、`02-naming.md`、`27-audit-log.md`。
+**期望**：拒绝；删除须校验权限，用一次条件更新校验未删除状态和启用时的版本，并填写删除及更新审计字段。列表、详情和导出统一按 `is_deleted = 0` 过滤。设备编号直接建永久唯一约束；允许复用的名称使用 PostgreSQL 部分唯一索引或 MySQL 基于 `is_deleted` 的生成列联合唯一索引，禁止 `(业务键, is_deleted)`。引用 `07-persistence-mybatis.md`、`02-naming.md`、`27-audit-log.md`。
 
 ---
 
@@ -770,5 +770,5 @@ CRM 的 CustomerMapper.xml 直接 JOIN trade_order 和 sys_user，并在一个 @
 - 普通增删改查因为没写架构、API 风格、租户或表写入方就停下填表，或同时生成 Manager/DAO、Port/Adapter、新 `IService` 和全套对象后缀；看不出租户时补 `tenant_id`、服务账号或定时任务防重；错误码写成 `USER_USER_NOT_FOUND`
 - 本模块 Mapper/XML JOIN 或更新其他模块表、跨模块本地事务、同一事实双写，或报表通道回写
 - 业务异常无日志、参数校验误报 500、包装异常丢 cause
-- 逻辑删除只调用 `deleteById`，未写删除唯一标记和审计列
+- 逻辑删除只调用 `deleteById`，未写删除与更新审计列，或使用 `(业务键, is_deleted)` 保证有效记录唯一
 - 更新前按 ID 重查最新 `version`，覆盖客户端持有的版本

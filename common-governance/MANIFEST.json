@@ -1,8 +1,8 @@
 {
-  "version": "2.1.8.0",
+  "version": "2.1.9.0",
   "source": "code-rules/docs",
   "files": {
-    "docs/project-adoption-guide.md": "506be49456e38e583aca6afee015a895695f70c6114a4e1ed9de054b9b97adbe",
+    "docs/project-adoption-guide.md": "bf234d3551f646f214476bee1c39209dbe35701534031574c69656256c80d405",
     "docs/requirements-traceability.md": "e3d79b1f5120906b52245fed5a0d23a03e6ae16c32f2e1092d694b03298f0efd",
     "docs/business-correctness-review.md": "0a40a895fb1564fe272b7428c8a44a3ffdaeb5625c6b3ab89a56dbe7f2c22b2b",
     "docs/ai-tool-security.md": "c97abaaf7af2f437bfdc09f0039ab48c6c6ee463d391e45ba0e137cf4e985671",
@@ -32,8 +32,8 @@
     "docs/ui-wechat.md": "025981fd6300ed331ea314c3b9aca6b0b865784aafb1407da3b759c2b086c14d",
     "docs/ui-android-tablet.md": "5fe152d4b075c6f13b3bf584ce9882f6f6e578677e3b06c29f77de02db039cc1",
     "README.md": "26e7309e22abe3bf6137f0f900790a234e9d01fddff64ae28f412d664e535820",
-    "CHANGELOG.md": "a553721afc694cd08da1a0b7d0a348ff3ab4f98e453372a4b06aed1413fefef0",
-    "VERSION": "407a216b7b0571f62259d74533ea9729d2ff6f97d01f7c96dde831b64413ac50",
+    "CHANGELOG.md": "2b0cadb0a638348c6725947d58f7e8fcd05725cf66dbaf5745ded52585e68b82",
+    "VERSION": "b9deddee996fee809cca81ad88332835350f681206ed21c3c118bacb5b766145",
     "examples/commitlint.config.cjs.sample": "f1a8fa354951a714be8f2f5d867c0daab4be05be9c483601c01a5c2d87d512c7",
     "examples/SECURITY.md.sample": "606786ff30c4b1127c2054cca4c6c9ef62e72fa664109fcfd4c2d2f08791c063",
     "examples/adr-template.md": "23f4f66b38f1d747be5578ebb459826dfbdd8b38cd4cbf40c3a21774cf13a142",

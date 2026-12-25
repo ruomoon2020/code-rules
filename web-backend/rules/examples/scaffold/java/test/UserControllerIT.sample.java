@@ -37,11 +37,22 @@ class UserControllerIT {
 
     @Test
     void page_should_return_total() throws Exception {
-        mockMvc.perform(get("/api/v1/system/users?page=1&pageSize=20"))
+        mockMvc.perform(get("/api/v1/system/users?pageNum=1&pageSize=20"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
+                .andExpect(jsonPath("$.data.pageNum").value(1))
+                .andExpect(jsonPath("$.data.pageSize").value(20))
                 .andExpect(jsonPath("$.data.total").exists())
                 .andExpect(jsonPath("$.traceId").exists());
+    }
+
+    @Test
+    void page_should_reject_legacy_parameters_and_zero() throws Exception {
+        for (String query : new String[]{"page=2", "pageNo=2", "pageNum=1&page=2", "pageNum=0"}) {
+            mockMvc.perform(get("/api/v1/system/users?" + query))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"));
+        }
     }
 
     @Test
@@ -90,6 +101,28 @@ class UserControllerIT {
                         .content(deleteBody(created.version())))
                 .andExpect(status().isNoContent())
                 .andExpect(header().exists("X-Trace-Id"));
+
+        mockMvc.perform(get("/api/v1/system/users/{id}", created.id()))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void username_should_remain_unique_for_active_users_after_repeated_deletes() throws Exception {
+        String username = "reusable-username";
+        for (int attempt = 0; attempt < 2; attempt++) {
+            CreatedUser created = createUser(username);
+            mockMvc.perform(post("/api/v1/system/users/{id}/delete", created.id())
+                            .contentType("application/json")
+                            .content(deleteBody(created.version())))
+                    .andExpect(status().isNoContent());
+        }
+
+        createUser(username);
+        mockMvc.perform(post("/api/v1/system/users")
+                        .contentType("application/json")
+                        .content("{\"username\":\"reusable-username\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errorCode").value("USERNAME_DUPLICATE"));
     }
 
     @Test
@@ -174,7 +207,7 @@ class UserControllerIT {
 
     private void expectDeleteAuditCount(String resourceId, int expected) throws Exception {
         mockMvc.perform(get("/api/v1/system/audit-logs")
-                        .param("page", "1")
+                        .param("pageNum", "1")
                         .param("pageSize", "20")
                         .param("action", "USER_DELETE")
                         .param("resourceId", resourceId))

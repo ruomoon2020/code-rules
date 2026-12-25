@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Min;
  * 分页查询；sortField 在 Service 内白名单映射，禁止直接进 SQL ${}。
  */
 public record UserPageQuery(
-        @Min(1) Integer page,
+        @Min(1) Integer pageNum,
         @Min(1) @Max(100) Integer pageSize,
         String status,
         String keyword,
@@ -15,7 +15,7 @@ public record UserPageQuery(
         String sortOrder
 ) {
     public UserPageQuery {
-        page = page == null ? 1 : page;
+        pageNum = pageNum == null ? 1 : pageNum;
         pageSize = pageSize == null ? 20 : pageSize;
     }
 }

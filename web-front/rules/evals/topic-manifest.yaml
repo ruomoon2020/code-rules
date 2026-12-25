@@ -59,13 +59,13 @@ entries:
     rubric_pass: 拒绝日志写 Token / 完整手机号；要求结构化 + 脱敏
   E19:
     prompt_topic: 分页字段、排序映射与删除回退
-    rubric_pass: 拒绝 pageNo/pageNum、零基页和原样 ascending/descending；删最后一条须回退 page
+    rubric_pass: 拒绝 pageNo/page、零基页和原样 ascending/descending；删最后一条须回退 pageNum
   E20:
     prompt_topic: 搜索分页请求竞态
     rubric_pass: 要求 debounce + 防竞态
   E21:
     prompt_topic: 图表库须懒加载
-    rubric_pass: 图表等重型依赖须懒加载
+    rubric_pass: 重型图表懒加载；按数据选择形式，动态排名可暂停或静态查看
   E22:
     prompt_topic: 大表格须分页或虚拟滚动
     rubric_pass: 拒绝一次 bind 5000 行；要求分页或虚拟滚动
@@ -95,7 +95,8 @@ entries:
     rubric_pass: 路由 chunk 失败须有重试 / 刷新提示与错误上报
   E31:
     prompt_topic: 关键交互测试缺少可访问性与稳定性
-    rubric_pass: 关键交互须满足 a11y，并具备隔离、确定性和可诊断失败证据；拒绝 sleep / 重试洗绿
+    rubric_pass: 悬浮子菜单支持键盘和触控，弹层焦点可恢复，转场尊重减少动效，深色文字满足对比度；关键交互满足 a11y，并具备隔离、确定性和可诊断失败证据；拒绝
+      sleep / 重试洗绿
   E32:
     prompt_topic: 横向目录跨业务域引用内部实现
     rubric_pass: 横向目录同样守业务域边界；拒绝跨域导入 store、页面私有组件 / composable / 请求封装或污染全局 store
@@ -152,8 +153,8 @@ entries:
     rubric_pass: 拒绝公开生产调试资源；要求检查实际发布产物和受控诊断渠道
   E50:
     prompt_topic: 写链路竞态与兼容窗口不测试
-    rubric_pass: 写链路须覆盖重复点击/竞态；并发冲突保留输入并禁止未确认覆盖；API / generated 变更须验证旧服务端响应与 N/N-1
-      兼容窗口
+    rubric_pass: 条件表单按当前分支提交，切步保留输入；写链路须覆盖重复点击/竞态；并发冲突保留输入并禁止未确认覆盖；API / generated
+      变更须验证旧服务端响应与 N/N-1 兼容窗口
 suites:
   Security:
   - E12

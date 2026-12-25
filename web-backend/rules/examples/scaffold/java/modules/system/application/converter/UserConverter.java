@@ -21,7 +21,6 @@ public interface UserConverter {
     @Mapping(target = "phone", ignore = true)
     @Mapping(target = "status", constant = "ENABLED")
     @Mapping(target = "isDeleted", ignore = true)
-    @Mapping(target = "deleteToken", ignore = true)
     @Mapping(target = "deletedAt", ignore = true)
     @Mapping(target = "deletedBy", ignore = true)
     @Mapping(target = "version", ignore = true)

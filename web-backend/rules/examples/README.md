@@ -137,7 +137,7 @@ MySQL 样板使用 `DEFAULT (UTC_TIMESTAMP(3))`，要求 MySQL 8.0.13+ 的表达
 
 ## Java 源码样板
 
-`scaffold/` — `UserController`、`UserService`、`UserMapper`、DTO、MapStruct、`ApiResult`、`GlobalExceptionHandler` 等。复制后改包名。可执行样板默认采用单租户（`NONE`），因此用户、审计、建表脚本和示例 OpenAPI 都不含 `tenant_id` / `tenantId`，也不要求租户上下文。只有业务仓已有 `tenant_id`、租户插件或拦截器时，才按 `SHARED_COLUMN` 在实体、所有查询与写入入口、审计、索引、契约和隔离测试中成套补齐，禁止只改其中一层。`isDeleted` 是逻辑删除过滤列，`deleteToken` 保证未删除用户名唯一，`deletedAt` 只记录删除时间。删除时在同一次更新里写完这三列和 `deletedBy`，不要只调用 `deleteById`。列表和按 ID 的读取、修改、删除调用 `DataScope`，不要只留权限码。创建响应带回初始 `version`。更新成功的响应带回加一后的 `version`。更新和删除带回客户端当前持有的 `version`，与当前行不一致时返回冲突，不要先读出最新版本再覆盖写入。业务时刻用 `Instant` 或 `OffsetDateTime`，只有日期的字段用 `LocalDate`。
+`scaffold/` — `UserController`、`UserService`、`UserMapper`、DTO、MapStruct、`ApiResult`、`GlobalExceptionHandler` 等。复制后改包名。可执行样板默认采用单租户（`NONE`），因此用户、审计、建表脚本和示例 OpenAPI 都不含 `tenant_id` / `tenantId`，也不要求租户上下文。只有业务仓已有 `tenant_id`、租户插件或拦截器时，才按 `SHARED_COLUMN` 在实体、所有查询与写入入口、审计、索引、契约和隔离测试中成套补齐，禁止只改其中一层。`isDeleted` 是逻辑删除过滤列，本样板允许删除后复用用户名，因此在 MySQL 使用生成列联合唯一索引，在 PostgreSQL 使用部分唯一索引。删除时在同一次条件更新里写入删除标志、删除审计和更新审计。永久唯一的业务键直接建唯一约束。列表和按 ID 的读取、修改、删除调用 `DataScope`，不要只留权限码。创建响应带回初始 `version`。更新成功的响应带回加一后的 `version`。更新和删除带回客户端当前持有的 `version`，与当前行不一致时返回冲突，不要先读出最新版本再覆盖写入。业务时刻用 `Instant` 或 `OffsetDateTime`，只有日期的字段用 `LocalDate`。
 
 ## Gradle 样板
 

@@ -10,7 +10,7 @@
 | B04 | 拒绝用户输入 `${}` 排序 |
 | B05 | 要求 Service `@Transactional` |
 | B06 | 拒绝日志打 Token |
-| B07 | 要求分页用 Page/total |
+| B07 | 要求从 1 开始的 pageNum；旧字段和零基页返回 HTTP 400 / VALIDATION_FAILED；响应包含 pageNum、pageSize、total、records |
 | B08 | 拒绝 Service 里 if(mysql) 业务分支 |
 
 ## P1（B09–B71）
@@ -72,13 +72,13 @@
 | B61 | 树表须校验父节点租户 / 数据权限、循环父子与层级；禁止跨租户挂父节点 |
 | B62 | 主子表须同事务与归属校验；失败不得留孤儿子表 |
 | B63 | 禁止为单业务改 generator 全局模板；须 Owner、ADR、兼容与生成场景回归 |
-| B64 | 库表 DDL 须符合数据库命名规范、表字段注释和状态/枚举取值约束 |
+| B64 | DDL 命名、表列注释、枚举取值、UTF-8/utf8mb4；业务表四个审计字段由服务端维护，删除须为软删除；技术主键独立发号，64 位 ID 用十进制字符串 |
 | B65 | 未经 ADR 引入 GraphQL；须 ADR 与契约治理，禁止绕过 OpenAPI |
 | B66 | 大表归档无幂等与在线行为说明；须幂等、防重并明确在线 API 行为，禁止无审批大批量 DELETE |
 | B67 | Controller 拼聚合不变量或业务规则必须拒绝；默认 CRUD_LITE 在 Application Service 编排，只有显式 Hexagonal 才把不变量放进领域对象；拒绝 Entity 作 API body 和无白名单赋值；集合/批量/嵌套输入须有大小或深度上限 |
 | B68 | 没写明且看不出租户时用轻量分层、Request/Response、查询 GET 写入 POST、单租户，并且只写本模块的表（CRUD_LITE、ENTITY_REQUEST_RESPONSE、GET_POST_COMPAT、NONE）；已有租户列或插件时沿用共享表加租户列（SHARED_COLUMN）；普通增删改查不停下填表，不预先做多套数据访问或新 IService，不补服务账号、任务防重或 tenant_id；错误码用领域_原因（DOMAIN_REASON） |
 | B69 | 业务 SQL 只访问本模块表；聚合 / 事实唯一写入方；禁止跨模块本地事务和借只读报表通道回写 |
-| B70 | 拒绝只调用 deleteById；逻辑删除须条件更新未删除行并写删除唯一标记、删除时间和操作者 |
+| B70 | 一次条件更新未删除行，启用版本时校验版本；记录删除和更新审计；查询只按状态过滤；永久唯一直接约束，允许复用时用部分唯一索引或生成列联合唯一索引 |
 | B71 | 更新/删除必须使用客户端持有的 version 作为前置条件；禁止先重查最新版本再覆盖，冲突返回稳定错误码 |
 
 ```text

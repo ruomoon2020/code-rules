@@ -4,6 +4,10 @@
 
 ## 必做
 
+- [ ] SQL / CRUD 规则变更时，核对表与字段注释、UTF-8/`utf8mb4`、四个审计字段及普通业务删除语义，同时核对技术主键发号、字符串 ID 与业务编号边界，跑 B07 / B64 / B70 和受影响的样板集成用例。
+
+- [ ] 分页契约变更时核对三端规则、OpenAPI、样板和评测，确认 `pageNum` 从 1 开始，响应包含 `pageNum`、`pageSize`、`total`、`records`。
+
 - [ ] 更新 `VERSION`、`CHANGELOG.md`
 - [ ] 核对 `README.md` 文件清单与磁盘一致（含 `docs/onboarding-new-project.md`）
 - [ ] 核对 `contracts/openapi.yaml`（monorepo 根）与 `05-openapi-contract` 描述一致

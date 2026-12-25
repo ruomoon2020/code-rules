@@ -16,7 +16,7 @@
 
 1. 业务边界：模块名、负责人、表前缀、权限前缀。看不出租户时按单租户（`NONE`）。已有 `tenant_id`、租户插件或拦截器时，沿用共享表加租户列（`SHARED_COLUMN`）。
 2. 命名前缀：模块、包、表、权限码、错误码、字典 type、日志 action 统一。
-3. DB：迁移脚本、唯一索引、查询索引。可更新表沿用项目逻辑删除字段。未声明时用 `is_deleted` 过滤，用 `delete_token` 保证未删除唯一，`deleted_at` 只留删除时间。只追加的日志不加逻辑删除和 `version`。非 `NONE` 时补租户字段；只有聚合存在显式状态流转时才补状态机。
+3. DB：迁移脚本、唯一索引、查询索引。可更新表沿用项目逻辑删除字段。未声明时用 `is_deleted` 过滤，`deleted_at`、`deleted_by` 记录删除审计。永久唯一直接约束业务键；仅允许删后复用的键采用 `07-persistence-mybatis.md` 的数据库有效行唯一索引。只追加的日志不加逻辑删除和 `version`。非 `NONE` 时补租户字段；只有聚合存在显式状态流转时才补状态机。
 4. OpenAPI：Request / Response / Page / ErrorCode / Enum。
 5. CodeGen：可生成初始 CRUD，但必须按规则人工补齐。
 6. 后端：Controller、Service、Mapper、XML、Converter、Validation。

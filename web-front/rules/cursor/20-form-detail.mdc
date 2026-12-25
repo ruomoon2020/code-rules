@@ -18,4 +18,6 @@ alwaysApply: false
 - 更新和删除请求必须携带页面当前持有的 `version`，提交前不得重新查询详情并替换该值。更新成功后保存响应中的新 `version`。收到 `CONCURRENT_MODIFICATION` 后保留输入；用户确认前不得覆盖提交。
 - 金额、时间、状态码使用项目统一 formatter / 字典，禁止页面硬编码协议语义。
 
+- 条件表单、搜索选择、多步骤、动态字段组和提交反馈按 `rules/shared/13-form-and-detail.md` 管理值、焦点、竞态和错误恢复。
+
 全文：`rules/shared/13-form-and-detail.md`、`rules/shared/12-schema-ssot.md`、`rules/shared/06-state-route-permission.md`

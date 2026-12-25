@@ -1,5 +1,6 @@
 package com.company.product.modules.system.domain;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
@@ -11,13 +12,13 @@ import java.time.Instant;
 /**
  * 用户实体（样板）。禁止作为 REST 出参。
  * 默认样板采用单租户（NONE）。项目已有租户列或租户插件时，按项目约定显式补充租户隔离。
- * isDeleted 是唯一的逻辑删除过滤列。deleteToken 未删除为 0，删除时写成主键。
+ * isDeleted 是唯一的逻辑删除过滤列。有效用户名唯一由数据库索引保证。
  * deletedAt 只记录删除时间，不参与过滤，也不进入唯一键。自然日用 LocalDate。
  */
 @TableName("sys_user")
 public class User {
 
-    @TableId
+    @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private String username;
     private String email;
@@ -26,7 +27,6 @@ public class User {
     @TableLogic
     @TableField("is_deleted")
     private Integer isDeleted;
-    private Long deleteToken;
     private Instant deletedAt;
     private String deletedBy;
     @Version
@@ -48,8 +48,6 @@ public class User {
     public void setStatus(String status) { this.status = status; }
     public Integer getIsDeleted() { return isDeleted; }
     public void setIsDeleted(Integer isDeleted) { this.isDeleted = isDeleted; }
-    public Long getDeleteToken() { return deleteToken; }
-    public void setDeleteToken(Long deleteToken) { this.deleteToken = deleteToken; }
     public Instant getDeletedAt() { return deletedAt; }
     public void setDeletedAt(Instant deletedAt) { this.deletedAt = deletedAt; }
     public String getDeletedBy() { return deletedBy; }

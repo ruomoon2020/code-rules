@@ -4,19 +4,19 @@
 
 ## 入参
 
-- `page`：从 1 开始。字段名固定为 `page`，禁止 `pageNo`、`pageNum`，禁止把第一页写成 0。
+- `pageNum`：从 1 开始。字段名固定为 `pageNum`，禁止 `pageNo`、`page`，禁止把第一页写成 0。收到 `page`、`pageNo` 或小于 1 的 `pageNum` 时返回 HTTP `400` / `VALIDATION_FAILED`。旧字段即使与有效 `pageNum` 同时提交也须拒绝。
 - `pageSize`：上限由配置限制（如 max 100）。
 - 筛选字段与 OpenAPI query 参数一致。
 
 ## 出参
 
-- `records`、`total`、`page`、`pageSize`（或 `data` 包装内同等字段）。
+- `records`、`total`、`pageNum`、`pageSize`（或 `data` 包装内同等字段）。
 
 ## MyBatis-Plus
 
 ```java
-int page = query.page();
-Page<User> mpPage = new Page<>(page, query.pageSize());
+int pageNum = query.pageNum();
+Page<User> mpPage = new Page<>(pageNum, query.pageSize());
 mapper.selectPage(mpPage, wrapper);
 ```
 

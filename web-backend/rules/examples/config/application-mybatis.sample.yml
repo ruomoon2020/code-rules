@@ -17,7 +17,7 @@ mybatis-plus:
     db-config:
       logic-delete-field: isDeleted
       # 过滤只看 is_deleted。0 未删除，1 已删除。不要把 deleted_at 配成逻辑删除字段。
-      # 删除时由应用在同一次更新里写入 delete_token、deleted_at、deleted_by。
+      # 删除时由应用在同一次更新里填写删除与更新审计字段，有效行唯一索引由数据库自动维护。
       logic-delete-value: 1
       logic-not-delete-value: 0
       id-type: assign_id

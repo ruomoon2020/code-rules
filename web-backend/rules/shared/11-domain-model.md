@@ -4,7 +4,7 @@
 2. 默认 `CRUD_LITE` 由 Application Service 编排业务规则，Entity 保持轻量；只有模块显式声明 `DOMAIN_HEXAGONAL` 时，才将聚合不变量放入 Entity、值对象或 Domain Service。
 3. `DOMAIN_HEXAGONAL` 的聚合根对外仅通过 Application Service 修改；其他架构档同样禁止 Controller 承载或拼装业务规则。
 4. 禁止 Entity 携带 `@RestController`、HTTP 相关注解。
-5. 乐观锁、逻辑删除字段与 MP 全局配置一致。未声明时 `@TableLogic` 只绑 `is_deleted`；`delete_token` 保证未删除唯一；`deleted_at` 只留删除时间。只追加的日志和流水不加逻辑删除和 `version`。
+5. 乐观锁、逻辑删除字段与 MP 全局配置一致。未声明时 `@TableLogic` 只绑 `is_deleted`；有效行唯一由数据库索引约束，生成列无需映射到实体；`deleted_at`、`deleted_by` 记录删除审计。只追加的日志和流水不加逻辑删除和 `version`。
 
 轻量项目默认使用 Application Service + Mapper/Repository 组合，仍遵守 Entity 不出 API；不得为普通 CRUD 额外创建只做转发的 Domain Service。
 

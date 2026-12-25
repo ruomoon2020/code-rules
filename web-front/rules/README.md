@@ -243,7 +243,7 @@ CI 硬门禁建议至少包含：`lint`、`type-check`、`build`、schema check�
 | `shared/01-project-structure.md` | 目录与依赖 | 新模块、架构调整 |
 | `shared/02-naming.md` | 命名、路径、变量、样式、环境变量 | 新文件、重命名 |
 | `shared/03-code-style.md` | TS / Vue / import、复杂代码与表达式拆分、存量命名与调用链 | 写代码 |
-| `shared/04-ui-patterns.md` | 页面骨架与 UI | 做页面 |
+| `shared/04-ui-patterns.md` | 页面骨架、反馈浮层与动效 | 做页面 |
 | `shared/05-api-contract.md` | API 与契约 | 接口、表单、表格字段 |
 | `shared/06-state-route-permission.md` | 路由 / Store / 权限 | 路由、登录、权限 |
 | `shared/07-security-performance.md` | 安全 / a11y / 性能 | 安全、体验、性能相关 |
@@ -252,11 +252,11 @@ CI 硬门禁建议至少包含：`lint`、`type-check`、`build`、schema check�
 | `shared/10-verification-checklist.md` | 完成前检查 | 收尾 |
 | `shared/11-base-components-context.md` | Base 组件锚定 | 写 `views` 前 |
 | `shared/12-schema-ssot.md` | Schema 锚定 | 写字段 / API 前 |
-| `shared/13-form-and-detail.md` | 表单 / 详情页 | 表单、详情场景 |
+| `shared/13-form-and-detail.md` | 条件表单、选择器、步骤与详情 | 表单、详情场景 |
 | `shared/14-upload-import-export.md` | 上传 / Excel / CSV / JSON / Word 导入导出 | 文件、模板与批量数据 |
 | `shared/15-testing.md` | 测试约定 | 写测、改契约后 |
-| `shared/16-design-tokens.md` | 设计 Token | 样式、主题 |
-| `shared/17-shell-navigation.md` | 壳层 / 菜单 / 特殊页型 | layout、router |
+| `shared/16-design-tokens.md` | 尺寸、对齐与深色主题 Token | 样式、主题 |
+| `shared/17-shell-navigation.md` | 侧栏、底部导航和图表选型 | layout、router |
 | `shared/18-logging-observability.md` | 结构化日志 / 监控 | 错误处理、埋点 |
 | `shared/19-list-pagination.md` | 列表分页与竞态 | 列表页、useTable |
 | `shared/20-dependency-governance.md` | 依赖治理 | 新增 / 升级依赖 |

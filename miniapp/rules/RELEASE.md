@@ -6,6 +6,8 @@
 
 ## 必做
 
+- [ ] 分页契约变更时核对三端规则、OpenAPI、样板和评测，确认 `pageNum` 从 1 开始，响应包含 `pageNum`、`pageSize`、`total`、`records`。
+
 - [ ] 更新 `VERSION`
 - [ ] 验证 UI 规范路由、公共包发布清单及分端采用场景。
 - [ ] 更新 `CHANGELOG.md`（含破坏性变更说明）

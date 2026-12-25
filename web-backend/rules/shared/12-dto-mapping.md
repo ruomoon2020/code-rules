@@ -32,7 +32,7 @@ PageResponse<UserSummaryResponse> toPageResponse(IPage<User> page);
 
 - `BeanUtils.copyProperties` 盲目复制（易漏字段、性能差）。
 - Controller 内超过 10 行手写映射（应下沉 Converter）。
-- 把数据库主键和逻辑删除字段暴露到 Response。
+- 把逻辑删除字段或未授权的内部关联键暴露到 Response；公开定位资源所需的技术 ID 按 `04-rest-api-design.md` 使用字符串。
 
 ## 与 OpenAPI
 
@@ -49,7 +49,7 @@ PageResponse<UserSummaryResponse> toPageResponse(IPage<User> page);
 
 列表筛选参数：
 
-- 简单场景：`UserPageQuery`（page、pageSize、status、keyword）。
+- 简单场景：`UserPageQuery`（pageNum、pageSize、status、keyword）。
 - 复杂场景：独立 `UserQuery` + Service 内转 `Wrapper` 条件。
 
 查询参数超过 2 个时必须封装为 `*Query`（或项目统一的 `*Param`），禁止使用 `Map<String, Object>`、`JSONObject` 作为跨层参数袋。即使只有 1–2 个参数，若存在分页、排序、权限范围或后续扩展预期，也应优先使用查询对象。

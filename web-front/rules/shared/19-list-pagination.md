@@ -10,20 +10,20 @@
 2. URL query（适合可分享、可书签的列表）
 3. 组件 local state（仅简单单页、无 URL 同步时）
 
-禁止同一页面多处各自维护 `page` / `pageSize` / `filters` 导致不同步。
+禁止同一页面多处各自维护 `pageNum` / `pageSize` / `filters` 导致不同步。
 
 ## 排序请求
 
-请求字段为 `sortField`、`sortOrder`。`sortOrder` 只传 `asc` 或 `desc`。组件事件中的 `ascending` / `descending` 必须在发请求前映射，禁止原样提交。`sortField` 使用契约里的字段名，不传数据库列名。排序变化时 `page` 重置为 `1`。
+请求字段为 `sortField`、`sortOrder`。`sortOrder` 只传 `asc` 或 `desc`。组件事件中的 `ascending` / `descending` 必须在发请求前映射，禁止原样提交。`sortField` 使用契约里的字段名，不传数据库列名。排序变化时 `pageNum` 重置为 `1`。
 
 ## 页码行为（offset 分页）
 
-页码字段名为 `page`，从 1 开始。禁止 `pageNo`、`pageNum`，禁止把第一页写成 0。
+页码字段名为 `pageNum`，从 1 开始。禁止 `pageNo`、`page`，禁止把第一页写成 0。
 
-1. **筛选条件变化**（含搜索关键词、下拉筛选、日期范围）：`page` 必须重置为 `1` 再请求。
-2. **`pageSize` 变化**：`page` 必须重置为 `1` 再请求。
-3. **删除当前页最后一条**：删除成功后，若当前页已无数据且 `page > 1`，须 `page -= 1` 再请求（或 composable 等价逻辑）。
-4. **编辑成功**：通常保持当前 `page` 与筛选条件，刷新当前页数据。
+1. **筛选条件变化**（含搜索关键词、下拉筛选、日期范围）：`pageNum` 必须重置为 `1` 再请求。
+2. **`pageSize` 变化**：`pageNum` 必须重置为 `1` 再请求。
+3. **删除当前页最后一条**：删除成功后，若当前页已无数据且 `pageNum > 1`，须 `pageNum -= 1` 再请求（或 composable 等价逻辑）。
+4. **编辑成功**：通常保持当前 `pageNum` 与筛选条件，刷新当前页数据。
 5. **新增成功**：是否回到第一页由业务约定；默认「仍停留当前筛选，回到第 1 页展示新数据」须在 PR 说明中写清。
 
 ## 每页条数
@@ -51,12 +51,12 @@
 
 - 非敏感筛选（如状态、分类）可按项目约定 sync 到 URL query。
 - **敏感筛选**（手机号、证件号、完整姓名等）**不得**写入 URL 或浏览器历史。
-- URL 与 composable 双向同步时，仍遵守「筛选变化 → page=1」。
+- URL 与 composable 双向同步时，仍遵守「筛选变化 → pageNum=1」。
 
 ## offset 分页 vs cursor 分页
 
-- 契约为 `page` + `pageSize` 时，使用 offset 分页组件与上述行为。
-- 契约为 `cursor` / `nextToken` 时，**不要硬套** `page/pageSize`；翻页只追加或替换 cursor，遵循 schema 定义。
+- 契约为 `pageNum` + `pageSize` 时，使用 offset 分页组件与上述行为。
+- 契约为 `cursor` / `nextToken` 时，**不要硬套** `pageNum/pageSize`；翻页只追加或替换 cursor，遵循 schema 定义。
 - 改分页模型须先修改 `contracts/openapi.yaml`，再同步生成 schema / API 类型并与后端一致。
 
 ## 与 UI 模式的关系

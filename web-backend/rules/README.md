@@ -230,7 +230,9 @@ AI 行为回归：
 | 复杂 SQL | MyBatis XML（`resources/mapper/**`） |
 | 多库 | `databaseId` + `mapper/dialect/{mysql,postgresql}/` |
 | 迁移 | Flyway（`db/migration/`，可按库分子目录） |
-| 分页 | MP `Page` / `IPage`，与 OpenAPI 对齐 |
+| 分页 | MP `Page` / `IPage`，对外使用从 1 开始的 `pageNum`，旧字段返回 400 |
+| 技术主键与业务编号 | 新建单列技术主键默认 `ASSIGN_ID`；64 位 ID 按十进制字符串传输；业务编号独立发号 |
+| 表结构与业务删除 | 四个审计字段由服务端维护；表和列均有注释；MySQL 使用 `utf8mb4`；业务资源软删除；删后可复用的业务键使用有效行唯一索引 |
 
 ## 完整文件清单
 

@@ -19,7 +19,7 @@ contracts/openapi.yaml
 | `traceId` | MDC + 响应头（名以项目为准） | request 自动携带；日志关联 |
 | `errorCode` | `BusinessException` / 枚举；稳定业务契约 | 统一错误处理后映射项目 i18n；禁止页面硬编码文案与码不一致 |
 | `message` | fallback / 诊断文案，不保证语言和长期稳定性 | 仅作项目允许的 fallback；禁止据此分支或拼业务句 |
-| 分页 `page` / `pageSize` | `Page` 查询 | 列表 composable（`12`） |
+| 分页请求 `pageNum` / `pageSize`，响应含 `pageNum` / `pageSize` / `total` / `records` | `Page` 查询 | 列表 composable（`12`） |
 | `sortField` / `sortOrder` | 白名单列；`sortOrder` 仅 `asc` / `desc` | 请求前把组件排序值映射为 `asc` / `desc` |
 | 分页 `total` / `records` | `IPage` | 列表底部、空态判断 |
 | `Idempotency-Key` | 可重试写操作 Header | 下单、支付、创建类请求；重试复用同一键 |

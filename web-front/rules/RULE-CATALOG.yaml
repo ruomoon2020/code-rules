@@ -77,7 +77,7 @@ rules:
   path: shared/04-ui-patterns.md
   owner_role: Frontend owner
   wording_stats:
-    normative_markers: 7
+    normative_markers: 8
     advisory_markers: 0
   routing:
   - codex/02-page-generation.md

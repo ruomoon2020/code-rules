@@ -8,7 +8,7 @@ import java.time.Instant;
  * 审计日志分页查询，与 OpenAPI systemAuditLogPage 参数对齐。
  */
 public record AuditLogPageQuery(
-        @Min(1) Integer page,
+        @Min(1) Integer pageNum,
         @Min(1) @Max(100) Integer pageSize,
         String action,
         String resourceType,
@@ -19,7 +19,7 @@ public record AuditLogPageQuery(
         Instant occurredAtTo
 ) {
     public AuditLogPageQuery {
-        page = page == null ? 1 : page;
+        pageNum = pageNum == null ? 1 : pageNum;
         pageSize = pageSize == null ? 20 : pageSize;
     }
 }

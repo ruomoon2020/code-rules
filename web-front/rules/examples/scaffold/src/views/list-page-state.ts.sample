@@ -8,7 +8,7 @@ export interface PageResult<T> {
 export interface ListPageState<T, TFilter> {
   records: T[];
   total: number;
-  page: number;
+  pageNum: number;
   pageSize: number;
   filter: TFilter;
   loadState: LoadState;
@@ -20,7 +20,7 @@ export function createListPageState<T, TFilter>(filter: TFilter): ListPageState<
   return {
     records: [],
     total: 0,
-    page: 1,
+    pageNum: 1,
     pageSize: 20,
     filter,
     loadState: 'idle',
@@ -30,7 +30,7 @@ export function createListPageState<T, TFilter>(filter: TFilter): ListPageState<
 }
 
 export function resetToFirstPage<T, TFilter>(state: ListPageState<T, TFilter>): void {
-  state.page = 1;
+  state.pageNum = 1;
 }
 
 export function updateFilter<T, TFilter>(
@@ -38,7 +38,7 @@ export function updateFilter<T, TFilter>(
   filter: TFilter,
 ): void {
   state.filter = filter;
-  state.page = 1;
+  state.pageNum = 1;
 }
 
 export function updatePageSize<T, TFilter>(
@@ -49,7 +49,7 @@ export function updatePageSize<T, TFilter>(
     throw new RangeError('pageSize must be a positive integer');
   }
   state.pageSize = pageSize;
-  state.page = 1;
+  state.pageNum = 1;
 }
 
 export function beginListRequest<T, TFilter>(state: ListPageState<T, TFilter>): number {
@@ -98,7 +98,7 @@ export function commitListForbidden<T, TFilter>(
 export function moveToPreviousPageAfterDelete<T, TFilter>(
   state: ListPageState<T, TFilter>,
 ): boolean {
-  if (state.records.length > 0 || state.page <= 1) return false;
-  state.page -= 1;
+  if (state.records.length > 0 || state.pageNum <= 1) return false;
+  state.pageNum -= 1;
   return true;
 }

@@ -2,11 +2,13 @@
 
 AI 新增/修改**不可移植** SQL 时，必须在本表登记。
 
-| Mapper 方法 | databaseId | 数据库 | 说明 | 负责人 |
+| SQL 对象或 Mapper 方法 | databaseId | 数据库 | 说明 | 负责人 |
 |---|---|---|---|---|
 | （示例）`UserMapper.searchByJson` | `postgresql` | PostgreSQL | 使用 `jsonb` | |
 | （示例）`UserMapper.upsert` | `mysql` | MySQL | `ON DUPLICATE KEY` | |
 | （示例）`UserMapper.upsert` | `postgresql` | PostgreSQL | `ON CONFLICT` | |
+| `sys_user` 有效用户名索引 | `mysql` | MySQL | 联合唯一索引 `(username, active_flag)`，生成列由 `is_deleted` 派生 | 后端规则包 |
+| `sys_user` 有效用户名索引 | `postgresql` | PostgreSQL | 部分唯一索引，条件为 `is_deleted = 0` | 后端规则包 |
 
 ## 规则
 

@@ -80,7 +80,7 @@
 
 1. 索引名中的列名按索引实际字段顺序排列；过长时可保留关键字段，但必须能从名称看出用途。
 2. 唯一约束优先表达业务唯一性。租户模型不是 `NONE` 时，租户内唯一通常包含 `tenant_id`，例如 `uk_crm_customer_tenant_phone`。`NONE` 不把 `tenant_id` 放进唯一约束。
-3. 逻辑删除表若需要“未删除数据唯一”，必须写明唯一策略。未声明时用 `(业务键, delete_token)`。禁止 `(业务键, is_deleted)`，也禁止把可空 `deleted_at` 放进唯一键。已有 `deleted` / `del_flag` 时沿用既有策略。禁止只写普通唯一导致删除后无法重建。
+3. 逻辑删除表必须按业务键注明唯一性范围。永久唯一直接约束业务键；仅允许删除后复用的键使用有效记录唯一策略，按 `07-persistence-mybatis.md` 选择数据库索引。禁止 `(业务键, is_deleted)`，也禁止把可空 `deleted_at` 放进唯一键。已有 `deleted` / `del_flag` 时沿用既有策略。禁止只写普通唯一导致删除后无法重建。
 4. 同一张表禁止出现语义重复索引，例如 `idx_user_name` 与 `idx_sys_user_username` 同时存在。
 
 ### Mapper / XML

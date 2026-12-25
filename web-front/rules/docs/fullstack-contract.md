@@ -22,7 +22,7 @@ contracts/openapi.yaml
 |---|---|
 | `traceId` | request / logger 关联；错误页和操作记录可供排障查询 |
 | `errorCode`、`message` | 统一 normalizer；`errorCode` 是稳定契约并映射 i18n，`message` 仅作允许的 fallback；禁止页面猜码、按 message 分支或拼业务句 |
-| `page`、`pageSize`、`total`、`records` | 列表状态、空态与删末页回退遵守 `shared/19-list-pagination.md` |
+| `pageNum`、`pageSize`、`total`、`records` | 列表状态、空态与删末页回退遵守 `shared/19-list-pagination.md` |
 | `sortField`、`sortOrder` | `sortOrder` 只传 `asc` / `desc`；`ascending` / `descending` 在请求前映射 |
 | 权限码 | 路由、按钮和后端 `@PreAuthorize` 同源或可追溯；UI 仅作体验收敛 |
 | `Idempotency-Key` | 创建、支付等可重试写操作复用同一键；不因重试生成新业务请求 |

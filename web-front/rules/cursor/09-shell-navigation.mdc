@@ -18,4 +18,6 @@ alwaysApply: false
 - iframe 只加载项目登记的 HTTPS 来源，并设置最小 `sandbox` / `allow`；外链使用来源白名单与窗口隔离。
 - 登录 / Dashboard 等特殊页型见 shared。
 
+- 侧栏折叠、宽度调整、菜单排序、悬浮子菜单和底部导航按 `rules/shared/17-shell-navigation.md` 验收键盘、触控、焦点和权限。Dashboard 同章包含图表选型。
+
 全文：**`rules/shared/17-shell-navigation.md`**、**`rules/shared/06-state-route-permission.md`**

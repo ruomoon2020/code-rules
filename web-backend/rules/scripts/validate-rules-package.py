@@ -123,6 +123,7 @@ SCAFFOLD_REQUIRED = (
     "java/common/observability/TraceIdFilter.java",
     "java/common/web/ApiResult.java",
     "java/common/web/PageResponse.java",
+    "java/common/web/PaginationParameters.java",
     "java/modules/system/api/UserController.java",
     "java/modules/system/api/dto/UserDeleteRequest.java",
     "java/modules/system/application/UserService.java",
@@ -640,8 +641,8 @@ def check_scaffold_openapi_alignment(root: Path, errors: list[str]) -> None:
         if missing_tests:
             errors.append("scaffold concurrency behavior tests missing: " + ", ".join(missing_tests))
     for label, dto in (("UserPageQuery", page_dto), ("AuditLogPageQuery", audit_page_dto)):
-        if "page = page == null ? 1 : page" not in dto or "pageSize = pageSize == null ? 20 : pageSize" not in dto:
-            errors.append(f"scaffold {label} defaults drift from OpenAPI page=1/pageSize=20")
+        if "pageNum = pageNum == null ? 1 : pageNum" not in dto or "pageSize = pageSize == null ? 20 : pageSize" not in dto:
+            errors.append(f"scaffold {label} defaults drift from OpenAPI pageNum=1/pageSize=20")
 
     baseline_path = contract_path.with_name("openapi.baseline.yaml")
     if baseline_path.is_file() and not read(baseline_path).startswith("openapi:"):
@@ -769,7 +770,7 @@ def check_mysql_utc_and_query_samples(root: Path, errors: list[str]) -> None:
             "logic-delete-field: isDeleted",
             "logic-delete-value: 1",
             "logic-not-delete-value: 0",
-            "delete_token",
+            "active_flag",
             "@TableLogic` 只绑",
             "OptimisticLockerInnerInterceptor",
             '@TableField("is_deleted")',
@@ -793,9 +794,18 @@ def check_mysql_utc_and_query_samples(root: Path, errors: list[str]) -> None:
         if not path.is_file():
             continue
         content = read(path)
-        for marker in ("is_deleted", "delete_token", "deleted_by", "uk_sys_user_username_delete_token"):
+        for marker in ("is_deleted", "deleted_by", "uk_sys_user_username_active"):
             if marker not in content:
                 errors.append(f"{rel} missing logical-delete column or unique key: {marker}")
+        index_markers = (
+            ("AS (CASE WHEN is_deleted = 0 THEN 1 ELSE NULL END) VIRTUAL", "(username, active_flag)")
+            if "/mysql/" in rel else ("ON sys_user (username) WHERE is_deleted = 0",)
+        )
+        if not all(marker in content for marker in index_markers):
+            errors.append(f"{rel} must enforce username uniqueness only for active rows")
+        flag_type = r"TINYINT\s+UNSIGNED" if "/mysql/" in rel else "SMALLINT"
+        if not re.search(rf"(?im)^\s*is_deleted\s+{flag_type}\s+NOT NULL DEFAULT 0\b", content):
+            errors.append(f"{rel} has an invalid is_deleted type or default")
         if "1970-01-01" in content or "UNIQUE (username, deleted_at)" in content or "(username, deleted_at)" in content:
             errors.append(f"{rel} must not use deleted_at as the unique or not-deleted sentinel")
         if "(username, is_deleted)" in content:
@@ -895,9 +905,7 @@ def check_mysql_utc_and_query_samples(root: Path, errors: list[str]) -> None:
             "entity.setUpdatedAt(now)",
             "user.setUpdatedAt(Instant.now())",
             "entity.setIsDeleted(0)",
-            "entity.setDeleteToken(0L)",
             ".set(User::getIsDeleted, 1)",
-            ".set(User::getDeleteToken, user.getId())",
             ".set(User::getDeletedAt, now)",
             ".set(User::getDeletedBy, operatorId)",
             ".eq(User::getIsDeleted, 0)",
@@ -908,7 +916,7 @@ def check_mysql_utc_and_query_samples(root: Path, errors: list[str]) -> None:
             if marker not in service:
                 errors.append(f"scaffold UserService missing safe sample marker: {marker}")
         if "deleteById(" in service:
-            errors.append("scaffold UserService must not deleteById; the delete update must also write the token and audit columns")
+            errors.append("scaffold UserService must not deleteById; the delete update must also write audit columns")
     audit_service_path = root / "examples/scaffold/java/modules/system/application/AuditLogService.java"
     if audit_service_path.is_file():
         audit_service = read(audit_service_path)
@@ -935,7 +943,9 @@ def check_mysql_utc_and_query_samples(root: Path, errors: list[str]) -> None:
     user_path = root / "examples/scaffold/java/modules/system/domain/User.java"
     if user_path.is_file():
         user = read(user_path)
-        for marker in ("public Integer getIsDeleted()", "public void setIsDeleted(Integer isDeleted)", "public Long getDeleteToken()", "public void setDeleteToken(Long deleteToken)"):
+        if not re.search(r"@TableId\(type = IdType\.ASSIGN_ID\)\s+private Long id;", user):
+            errors.append("scaffold User must use ASSIGN_ID for its Long primary key")
+        for marker in ("public Integer getIsDeleted()", "public void setIsDeleted(Integer isDeleted)"):
             if marker not in user:
                 errors.append(f"scaffold User missing logic-delete accessor: {marker}")
         if user.count("@TableLogic") != 1 or not re.search(
